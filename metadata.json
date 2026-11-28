@@ -1,6 +1,0 @@
-{
-  "name": "Mèo Nhảy Ống Tre",
-  "description": "Game pixel art 2D điều khiển chú mèo nhảy vượt qua các ống tre trong khu rừng trúc yên bình.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

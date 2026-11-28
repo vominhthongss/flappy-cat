@@ -1,8 +1,11 @@
-node_modules/
-build/
-dist/
-coverage/
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Signing keys
+*.jks
+*.keystore
+
+# OS junk
 .DS_Store
-*.log
-.env*
-!.env.example
+Thumbs.db
