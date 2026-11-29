@@ -417,8 +417,14 @@ func _draw_cat_hero(shake_x: float, shake_y: float, t: float) -> void:
 
 	var sprite := Sprites.get_cat_sprite(engine.cat_skin, frame)
 	var pos := Vector2(_r(cat.x) + shake_x, _r(cat.y) + shake_y)
+	if engine.invincible_timer > 0.0:
+		var ring_col := Color(254 / 255.0, 240 / 255.0, 138 / 255.0, 0.35 + 0.2 * sin(t * 14.0))
+		_draw_pixel_circle(_r(cat.x), _r(cat.y), 11, ring_col)
 	draw_set_transform(pos, cat.rotation, Vector2(cat.scale_x, cat.scale_y))
-	draw_texture(sprite, Vector2(_r(-sprite.get_width() / 2.0), _r(-sprite.get_height() / 2.0)))
+	var tint := Color.WHITE
+	if engine.invincible_timer > 0.0 and int(floor(t * 16.0)) % 2 == 0:
+		tint = Color(1.0, 1.0, 1.0, 0.55)
+	draw_texture(sprite, Vector2(_r(-sprite.get_width() / 2.0), _r(-sprite.get_height() / 2.0)), tint)
 	draw_set_transform(Vector2(shake_x, shake_y))
 
 

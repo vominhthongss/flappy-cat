@@ -10,6 +10,7 @@ var _state: GameEngine.State = GameEngine.State.TITLE_MENU
 var _score := 0
 var _high_score := 0
 var _muted := false
+var _is_revived := false
 
 var _best_panel: PanelContainer
 var _best_title: Label
@@ -37,12 +38,14 @@ func set_safe_margins(left: int, top: int, right: int, bottom: int) -> void:
 	add_theme_constant_override("margin_bottom", bottom + 16)
 
 
-func update_state(lang: String, state: GameEngine.State, score: int, high_score: int, muted: bool) -> void:
+func update_state(lang: String, state: GameEngine.State, score: int, high_score: int,
+		muted: bool, is_revived: bool = false) -> void:
 	_lang = lang
 	_state = state
 	_score = score
 	_high_score = high_score
 	_muted = muted
+	_is_revived = is_revived
 	if is_node_ready():
 		refresh()
 
@@ -165,4 +168,4 @@ func refresh() -> void:
 	_pause_btn.tooltip_text = "%s (P)" % I18n.t(_lang, "resumeLabel" if _state == GameEngine.State.PAUSED else "pauseLabel")
 
 	_ready_box.visible = _state == GameEngine.State.READY
-	_ready_label.text = I18n.t(_lang, "readyPrompt")
+	_ready_label.text = I18n.t(_lang, "reviveReadyPrompt" if _is_revived else "readyPrompt")

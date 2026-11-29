@@ -1,8 +1,9 @@
 extends Control
-## Root scene controller (port of src/App.tsx).
+## Root scene controller.
 ## Hosts the pixel-art SubViewport inside a portrait phone-aspect stage
 ## (edge-to-edge on phones, centered on wide desktop screens), plus overlays,
-## safe-area handling, keyboard/touch input, and focus-loss auto-pause.
+## safe-area + AdMob banner reservation, keyboard/touch input, rewarded continue,
+## and focus-loss auto-pause.
 
 const PORTRAIT_MAX_ASPECT := 0.5625 # 9:16 phone frame on wide screens
 const DESKTOP_CLAMP_THRESHOLD := 0.62
@@ -12,6 +13,10 @@ var _language := "en"
 var _cat_skin := "ginger"
 var _muted := false
 var _snapshot := {}
+var _safe_left := 0
+var _safe_top := 0
+var _safe_right := 0
+var _safe_bottom := 0
 
 var _bg: ColorRect
 var _stage: Control
@@ -22,10 +27,14 @@ var _popup_layer: PopupLayer
 var _hud: HudOverlay
 var _title_overlay: TitleOverlay
 var _modal: GameModal
+var _toast_panel: PanelContainer
+var _toast_label: Label
+var _toast_tween: Tween
 
 
 func _ready() -> void:
 	_language = I18n.load_saved_language()
+	UiFonts.set_language(_language)
 	_muted = SoundFX.is_muted()
 
 	engine = GameEngine.new()
@@ -33,13 +42,16 @@ func _ready() -> void:
 	_cat_skin = engine.get_cat_skin()
 	engine.snapshot_changed.connect(_on_snapshot_changed)
 
+	AdManager.toast_requested.connect(_show_toast)
+	AdManager.privacy_status_changed.connect(_sync_ui)
+
 	_build_scene()
 	_snapshot = engine.get_snapshot()
-	_sync_ui()
 	_apply_window_title()
 
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	_on_viewport_resized()
+	_sync_ui()
 
 
 func _build_scene() -> void:
@@ -92,6 +104,8 @@ func _build_scene() -> void:
 	_title_overlay.language_selected.connect(_on_change_language)
 	_title_overlay.skin_selected.connect(_on_select_skin)
 	_title_overlay.start_pressed.connect(_on_start)
+	_title_overlay.privacy_policy_pressed.connect(_on_open_privacy_policy)
+	_title_overlay.ad_options_pressed.connect(_on_open_ad_options)
 	_stage.add_child(_title_overlay)
 
 	# Perimeter HUD (above title so top-right Mute button stays clickable)
@@ -103,9 +117,23 @@ func _build_scene() -> void:
 	# Pause & Game Over modals
 	_modal = GameModal.new()
 	_modal.resume_pressed.connect(_on_toggle_pause)
+	_modal.continue_ad_pressed.connect(_on_continue_ad)
 	_modal.restart_pressed.connect(_on_start)
 	_modal.return_title_pressed.connect(_on_return_title)
 	_stage.add_child(_modal)
+
+	# Toast notification banner (top center)
+	_toast_panel = PanelContainer.new()
+	_toast_panel.visible = false
+	_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_panel.add_theme_stylebox_override("panel", UiStyles.badge_dark(14, 8, Color("#84cc16")))
+	_toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_toast_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_toast_panel.position.y = 72
+	_toast_label = UiStyles.make_label("", UiFonts.chakra(600), 12, Color("#fef6e0"))
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_panel.add_child(_toast_label)
+	_stage.add_child(_toast_panel)
 
 
 func _on_viewport_resized() -> void:
@@ -131,10 +159,10 @@ func _on_viewport_resized() -> void:
 
 
 func _apply_safe_area(vp_size: Vector2) -> void:
-	var left := 0
-	var top := 0
-	var right := 0
-	var bottom := 0
+	_safe_left = 0
+	_safe_top = 0
+	_safe_right = 0
+	_safe_bottom = 0
 
 	if OS.has_feature("mobile"):
 		var win_size := Vector2(DisplayServer.window_get_size())
@@ -142,13 +170,19 @@ func _apply_safe_area(vp_size: Vector2) -> void:
 			var safe := DisplayServer.get_display_safe_area()
 			var sx := vp_size.x / win_size.x
 			var sy := vp_size.y / win_size.y
-			left = int(round(safe.position.x * sx))
-			top = int(round(safe.position.y * sy))
-			right = int(round(maxf(0, win_size.x - safe.end.x) * sx))
-			bottom = int(round(maxf(0, win_size.y - safe.end.y) * sy))
+			_safe_left = int(round(safe.position.x * sx))
+			_safe_top = int(round(safe.position.y * sy))
+			_safe_right = int(round(maxf(0, win_size.x - safe.end.x) * sx))
+			_safe_bottom = int(round(maxf(0, win_size.y - safe.end.y) * sy))
 
-	_hud.set_safe_margins(left, top, right, bottom)
-	_title_overlay.set_safe_margins(left, top, right, bottom)
+	AdManager.update_layout_bounds(Rect2(_stage.position, _stage.size), float(_safe_bottom))
+	var banner_h := int(ceil(AdManager.banner_reserved_height()))
+
+	_hud.set_safe_margins(_safe_left, _safe_top, _safe_right, _safe_bottom)
+	_title_overlay.set_safe_margins(_safe_left, _safe_top, _safe_right, _safe_bottom + banner_h)
+	_modal.set_safe_margins(_safe_left, _safe_top, _safe_right, _safe_bottom + banner_h)
+	if _toast_panel != null:
+		_toast_panel.position.y = _safe_top + 68
 
 
 func _process(delta: float) -> void:
@@ -164,7 +198,8 @@ func _notification(what: int) -> void:
 			if engine != null:
 				engine.pause_if_playing()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			# Android back button: pause during play or return to title from pause/game over
+			if _title_overlay != null and _title_overlay.close_popups():
+				return
 			if engine == null:
 				return
 			var st := engine.get_game_state()
@@ -192,6 +227,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if ke.keycode == KEY_ESCAPE or ke.keycode == KEY_P:
 		if ke.echo:
 			return
+		if _title_overlay != null and _title_overlay.close_popups():
+			get_viewport().set_input_as_handled()
+			return
 		var st := engine.get_game_state()
 		if st == GameEngine.State.PLAYING or st == GameEngine.State.PAUSED:
 			engine.toggle_pause()
@@ -202,7 +240,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var is_confirm := ke.keycode == KEY_ENTER or ke.keycode == KEY_KP_ENTER
 	if not is_jump and not is_confirm:
 		return
-	if ke.echo:
+	if ke.echo or AdManager.is_showing_rewarded():
 		return
 
 	var state := engine.get_game_state()
@@ -221,8 +259,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_stage_gui_input(event: InputEvent) -> void:
-	# pointing/emulate_mouse_from_touch=true converts touch presses into left-click
-	# InputEventMouseButton, so handling only MouseButton avoids double-triggering.
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
@@ -239,6 +275,7 @@ func _on_snapshot_changed(snap: Dictionary) -> void:
 func _on_change_language(next_lang: String) -> void:
 	SoundFX.play_click()
 	_language = next_lang
+	UiFonts.set_language(next_lang)
 	I18n.save_language(next_lang)
 	engine.set_language(next_lang)
 	_apply_window_title()
@@ -269,6 +306,42 @@ func _on_return_title() -> void:
 	engine.return_to_title()
 
 
+func _on_continue_ad() -> void:
+	if not engine.can_revive() or AdManager.is_showing_rewarded():
+		return
+	SoundFX.play_click()
+	AdManager.show_rewarded("continue_run", _on_continue_ad_finished, _language)
+
+
+func _on_continue_ad_finished(earned: bool) -> void:
+	if earned and engine.can_revive():
+		engine.revive_current_run()
+
+
+func _on_open_privacy_policy() -> void:
+	SoundFX.play_click()
+	OS.shell_open(AdManager.privacy_policy_url())
+
+
+func _on_open_ad_options() -> void:
+	SoundFX.play_click()
+	AdManager.show_privacy_options()
+
+
+func _show_toast(key: String) -> void:
+	if _toast_panel == null or _toast_label == null:
+		return
+	_toast_label.text = I18n.t(_language, key)
+	_toast_panel.visible = true
+	_toast_panel.modulate.a = 1.0
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(2.2)
+	_toast_tween.tween_property(_toast_panel, "modulate:a", 0.0, 0.35)
+	_toast_tween.tween_callback(func() -> void: _toast_panel.visible = false)
+
+
 func _apply_window_title() -> void:
 	DisplayServer.window_set_title(I18n.t(_language, "docTitle"))
 
@@ -280,8 +353,19 @@ func _sync_ui() -> void:
 	var pipes_cleared: int = _snapshot.get("pipesCleared", 0)
 	var fish_collected: int = _snapshot.get("fishCollected", 0)
 	var is_new_best: bool = _snapshot.get("isNewBest", false)
+	var can_revive: bool = _snapshot.get("canRevive", false)
+	var revives_used: int = _snapshot.get("revivesUsed", 0)
+
+	# Banner chỉ hiện ngoài lúc bay (Menu / Pause / Game Over); ẩn hoàn toàn khi READY / PLAYING
+	var want_banner := st == GameEngine.State.TITLE_MENU \
+		or st == GameEngine.State.PAUSED \
+		or st == GameEngine.State.GAME_OVER
+	if want_banner:
+		AdManager.show_banner()
+	else:
+		AdManager.hide_banner()
 
 	_title_overlay.visible = st == GameEngine.State.TITLE_MENU
-	_title_overlay.update_state(_language, _cat_skin, high_score)
-	_hud.update_state(_language, st, score, high_score, _muted)
-	_modal.update_state(_language, st, score, high_score, pipes_cleared, fish_collected, is_new_best, _cat_skin)
+	_title_overlay.update_state(_language, _cat_skin, high_score, AdManager.privacy_options_required())
+	_hud.update_state(_language, st, score, high_score, _muted, revives_used > 0)
+	_modal.update_state(_language, st, score, high_score, pipes_cleared, fish_collected, is_new_best, _cat_skin, can_revive)

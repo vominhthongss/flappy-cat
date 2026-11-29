@@ -3,6 +3,7 @@ extends ColorRect
 ## Port of src/components/GameModal.tsx (Pause & Game Over dialogs + medals).
 
 signal resume_pressed
+signal continue_ad_pressed
 signal restart_pressed
 signal return_title_pressed
 
@@ -13,7 +14,10 @@ var _high_score := 0
 var _pipes_cleared := 0
 var _fish_collected := 0
 var _is_new_best := false
+var _can_revive := false
 var _cat_skin := "ginger"
+
+var _margin: MarginContainer
 
 # Pause view nodes
 var _pause_root: VBoxContainer
@@ -39,6 +43,9 @@ var _best_hdr: Label
 var _best_val: Label
 var _pipes_lbl: Label
 var _fish_lbl: Label
+var _over_continue_box: VBoxContainer
+var _over_continue_hint: Label
+var _over_continue_btn: Button
 var _over_restart_btn: Button
 var _over_menu_btn: Button
 
@@ -51,8 +58,18 @@ func _ready() -> void:
 	refresh()
 
 
+func set_safe_margins(left: int, top: int, right: int, bottom: int) -> void:
+	if _margin == null:
+		return
+	_margin.add_theme_constant_override("margin_left", left + 16)
+	_margin.add_theme_constant_override("margin_top", top + 16)
+	_margin.add_theme_constant_override("margin_right", right + 16)
+	_margin.add_theme_constant_override("margin_bottom", bottom + 16)
+
+
 func update_state(lang: String, state: GameEngine.State, score: int, high_score: int,
-		pipes_cleared: int, fish_collected: int, is_new_best: bool, cat_skin: String) -> void:
+		pipes_cleared: int, fish_collected: int, is_new_best: bool, cat_skin: String,
+		can_revive: bool = false) -> void:
 	_lang = lang
 	_state = state
 	_score = score
@@ -61,21 +78,22 @@ func update_state(lang: String, state: GameEngine.State, score: int, high_score:
 	_fish_collected = fish_collected
 	_is_new_best = is_new_best
 	_cat_skin = cat_skin
+	_can_revive = can_revive
 	if is_node_ready():
 		refresh()
 
 
 func _build_ui() -> void:
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
-	add_child(margin)
+	_margin = MarginContainer.new()
+	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_margin.add_theme_constant_override("margin_left", 16)
+	_margin.add_theme_constant_override("margin_right", 16)
+	_margin.add_theme_constant_override("margin_top", 16)
+	_margin.add_theme_constant_override("margin_bottom", 16)
+	add_child(_margin)
 
 	var center := CenterContainer.new()
-	margin.add_child(center)
+	_margin.add_child(center)
 
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(320, 0)
@@ -230,18 +248,34 @@ func _build_gameover_view(parent: Node) -> void:
 
 	# Buttons
 	var btns := VBoxContainer.new()
-	btns.add_theme_constant_override("separation", 12)
+	btns.add_theme_constant_override("separation", 10)
 	_over_root.add_child(btns)
 
+	# Rewarded continue CTA (1x per run when score >= 1)
+	_over_continue_box = VBoxContainer.new()
+	_over_continue_box.add_theme_constant_override("separation", 4)
+	btns.add_child(_over_continue_box)
+
+	_over_continue_hint = UiStyles.make_label("", UiFonts.chakra(600), 12, Color("#4d7c0f"))
+	_over_continue_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_over_continue_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_over_continue_box.add_child(_over_continue_hint)
+
+	_over_continue_btn = Button.new()
+	_over_continue_btn.custom_minimum_size = Vector2(0, 48)
+	UiStyles.apply_secondary_btn(_over_continue_btn, 16)
+	_over_continue_btn.pressed.connect(func() -> void: continue_ad_pressed.emit())
+	_over_continue_box.add_child(_over_continue_btn)
+
 	_over_restart_btn = Button.new()
-	_over_restart_btn.custom_minimum_size = Vector2(0, 48)
-	UiStyles.apply_primary_btn(_over_restart_btn, 18)
+	_over_restart_btn.custom_minimum_size = Vector2(0, 46)
+	UiStyles.apply_primary_btn(_over_restart_btn, 17)
 	_over_restart_btn.pressed.connect(func() -> void: restart_pressed.emit())
 	btns.add_child(_over_restart_btn)
 
 	_over_menu_btn = Button.new()
-	_over_menu_btn.custom_minimum_size = Vector2(0, 44)
-	UiStyles.apply_ghost_btn(_over_menu_btn, 16)
+	_over_menu_btn.custom_minimum_size = Vector2(0, 42)
+	UiStyles.apply_ghost_btn(_over_menu_btn, 15)
 	_over_menu_btn.pressed.connect(func() -> void: return_title_pressed.emit())
 	btns.add_child(_over_menu_btn)
 
@@ -296,6 +330,12 @@ func refresh() -> void:
 
 		_pipes_lbl.text = "%s: %d" % [I18n.t(_lang, "pipesCleared"), _pipes_cleared]
 		_fish_lbl.text = "%s: %d" % [I18n.t(_lang, "goldFishLabel"), _fish_collected]
+
+		var show_continue := _can_revive and AdManager.should_show_rewarded_button()
+		_over_continue_box.visible = show_continue
+		if show_continue:
+			_over_continue_hint.text = I18n.t(_lang, "continuePrompt")
+			_over_continue_btn.text = I18n.t(_lang, "continueAdBtn")
 
 		_over_restart_btn.text = I18n.t(_lang, "playAgainBtn")
 		_over_menu_btn.text = I18n.t(_lang, "mainMenuBtn")

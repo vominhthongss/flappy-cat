@@ -21,6 +21,8 @@ const PIPE_WIDTH := 26
 const CAT_HITBOX_HALF_W := 6.5
 const CAT_HITBOX_HALF_H := 5.5
 const PARTICLE_POOL_SIZE := 120
+const MAX_REVIVES_PER_RUN := 1
+const REVIVE_INVINCIBLE_DURATION := 1.5
 
 # Original web build clamps width to [210, 660]. The lower bound is reduced so
 # the playfield fills portrait phone screens without distortion.
@@ -119,6 +121,8 @@ var high_score := 0
 var fish_collected := 0
 var pipes_cleared := 0
 var is_new_best := false
+var revives_used := 0
+var invincible_timer := 0.0
 
 var cat: Cat
 var pipes: Array[Pipe] = []
@@ -237,6 +241,8 @@ func start_new_game() -> void:
 	fish_collected = 0
 	pipes_cleared = 0
 	is_new_best = false
+	revives_used = 0
+	invincible_timer = 0.0
 	pipes.clear()
 	fishes.clear()
 	popups.clear()
@@ -258,6 +264,8 @@ func return_to_title() -> void:
 	fish_collected = 0
 	pipes_cleared = 0
 	is_new_best = false
+	revives_used = 0
+	invincible_timer = 0.0
 	pipes.clear()
 	fishes.clear()
 	popups.clear()
@@ -267,6 +275,52 @@ func return_to_title() -> void:
 	game_state = State.TITLE_MENU
 	_reset_cat_to_idle()
 	_emit_snapshot()
+
+
+func can_revive() -> bool:
+	return game_state == State.GAME_OVER and revives_used < MAX_REVIVES_PER_RUN and score >= 1
+
+
+## Hồi sinh sau khi xem quảng cáo có thưởng: giữ nguyên điểm/chuỗi, dọn ống tre gần mèo,
+## đưa mèo về trạng thái READY kèm 1.5s miễn nhiễm va chạm khi bắt đầu bay lại.
+func revive_current_run() -> bool:
+	if not can_revive():
+		return false
+	revives_used += 1
+	invincible_timer = REVIVE_INVINCIBLE_DURATION
+
+	# Dọn các ống tre đang nằm sát hoặc ngay trước mặt mèo để tránh va chạm lại ngay lập tức
+	var safe_x := _get_cat_anchor_x() + 115.0
+	for i in range(pipes.size() - 1, -1, -1):
+		if pipes[i].x < safe_x:
+			pipes.remove_at(i)
+	for i in range(fishes.size() - 1, -1, -1):
+		if fishes[i].x < safe_x:
+			fishes.remove_at(i)
+
+	_distance_since_last_pipe = 24.0
+	hitstop_timer = 0.0
+	shake_intensity = 0.0
+	shake_x = 0.0
+	shake_y = 0.0
+	flash_alpha = 0.0
+	jump_buffer_timer = 0.0
+	crash_fall_timer = 0.0
+	game_over_lock_timer = 0.0
+
+	game_state = State.READY
+	_reset_cat_to_idle()
+
+	SoundFX.play_milestone()
+	for i in 12:
+		var angle := (i / 12.0) * PI * 2.0
+		_spawn_particle(PK.STAR, cat.x, cat.y,
+			cos(angle) * (32.0 + randf() * 24.0), sin(angle) * (32.0 + randf() * 24.0),
+			0.45 + randf() * 0.2, 2,
+			Color("#fef08a") if i % 2 == 0 else Color("#84cc16"), 20)
+
+	_emit_snapshot()
+	return true
 
 
 func toggle_pause() -> void:
@@ -423,6 +477,9 @@ func update(dt: float) -> void:
 			jump_buffer_timer = maxf(0, jump_buffer_timer - dt)
 			_perform_cat_jump()
 
+		if invincible_timer > 0.0:
+			invincible_timer = maxf(0.0, invincible_timer - dt)
+
 		var speed := _get_current_scroll_speed()
 		scroll_x += speed * dt
 
@@ -447,11 +504,14 @@ func update(dt: float) -> void:
 			if cat.vy < 0:
 				cat.vy = 0
 
-		# Ground collision
+		# Ground collision (gentle bounce during brief post-revive invincibility)
 		if cat.y + CAT_HITBOX_HALF_H >= PLAYABLE_HEIGHT:
 			cat.y = PLAYABLE_HEIGHT - CAT_HITBOX_HALF_H
-			_trigger_collision(true)
-			return
+			if invincible_timer > 0.0:
+				cat.vy = -135.0
+			else:
+				_trigger_collision(true)
+				return
 
 		# Spawn bamboo pipes
 		_distance_since_last_pipe += speed * dt
@@ -474,7 +534,7 @@ func update(dt: float) -> void:
 				pipes_cleared += 1
 				_award_points(1, cat.x, cat.y - 14, Color("#fef08a"))
 
-			if _check_pipe_collision(pipe):
+			if invincible_timer <= 0.0 and _check_pipe_collision(pipe):
 				_trigger_collision(false)
 				return
 
@@ -713,6 +773,8 @@ func get_snapshot() -> Dictionary:
 		"fishCollected": fish_collected,
 		"pipesCleared": pipes_cleared,
 		"isNewBest": is_new_best,
+		"canRevive": can_revive(),
+		"revivesUsed": revives_used,
 	}
 
 

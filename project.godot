@@ -8,6 +8,40 @@
 
 config_version=5
 
+[admob]
+
+; TODO: Thay bằng App ID riêng của Flappy Cat sau khi tạo app mới trên AdMob Console
+general/android/enabled=true
+general/android/app_id="ca-app-pub-4353954491556133~9845205127"
+general/android/enable_r8_optimization=false
+general/android/disable_initialization_optimization=false
+general/android/disable_ad_loading_optimization=false
+general/ios/enabled=true
+general/ios/app_id="ca-app-pub-4353954491556133~5203080893"
+mediation/applovin=false
+mediation/bidmachine=false
+mediation/chartboost=false
+mediation/dtexchange=false
+mediation/imobile=false
+mediation/inmobi=false
+mediation/ironsource=false
+mediation/line=false
+mediation/maio=false
+mediation/meta=false
+mediation/mintegral=false
+mediation/moloco=false
+mediation/mytarget=false
+mediation/pangle=false
+mediation/pubmatic=false
+mediation/unity_ads=false
+mediation/vungle=false
+
+[app_info]
+
+developer="vominhthongss"
+website="https://vominhthongss.github.io"
+privacy_policy_path="/flappy-cat/policy.html"
+
 [application]
 
 config/name="Flappy Cat"
@@ -24,6 +58,7 @@ config/icon="res://assets/icons/icon_1024.png"
 
 Storage="*res://scripts/storage.gd"
 SoundFX="*res://scripts/sound_fx.gd"
+AdManager="*res://scripts/ad_manager.gd"
 
 [display]
 
@@ -33,9 +68,18 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/admob/plugin.cfg")
+
 [gui]
 
 theme/custom_font="res://assets/fonts/ChakraPetch-Medium.ttf"
+
+[internationalization]
+
+locale/fallback="en"
+locale/include_text_server_data=true
 
 [rendering]
 

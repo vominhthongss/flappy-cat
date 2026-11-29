@@ -10,6 +10,7 @@ const POOL_SIZE := 10
 const PENTATONIC := [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]
 
 var _muted := false
+var _ad_muted := false
 var _streams := {}
 var _pending: Array[String] = []
 var _players: Array[AudioStreamPlayer] = []
@@ -81,8 +82,16 @@ func play_click() -> void:
 	_play("click")
 
 
+func set_ad_mute(mute: bool) -> void:
+	_ad_muted = mute
+	if mute:
+		for p in _players:
+			if p.playing:
+				p.stop()
+
+
 func _play(id: String) -> void:
-	if _muted:
+	if _muted or _ad_muted:
 		return
 	if not _streams.has(id):
 		_streams[id] = _render_effect(id)

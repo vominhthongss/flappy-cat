@@ -1,0 +1,3 @@
+# Đặt file này ở gốc website nhà phát triển: https://vominhthongss.github.io/app-ads.txt
+# Dùng chung Publisher ID AdMob của tài khoản developer vominhthongss.
+google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0
