@@ -16,7 +16,7 @@ signal toast_requested(key: String)
 
 ## false: bản debug/editor tự dùng TEST_IDS; bản release (nộp store) dùng PROD_IDS.
 ## Đổi thành true nếu muốn bản release test nội bộ (TestFlight / Internal Testing) vẫn chạy ads test.
-const FORCE_TEST_IDS := false
+const FORCE_TEST_IDS := true
 const BANNER_ENABLED := true
 ## Khoảng đệm (px ảo, viewport 390 ngang) giữa nút bấm gần nhất và mép trên banner (~20dp).
 const BANNER_GAP := 20.0
