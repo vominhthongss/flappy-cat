@@ -40,12 +40,12 @@ const TEST_IDS := {
 ## (hiện đang mượn tạm ID của lofi-garden theo yêu cầu).
 const PROD_IDS := {
 	"Android": {
-		"banner": "ca-app-pub-4353954491556133/8680446426",
-		"rewarded": "ca-app-pub-4353954491556133/9035669642",
+		"banner": "ca-app-pub-4353954491556133/7424492505",
+		"rewarded": "ca-app-pub-4353954491556133/3286323989",
 	},
 	"iOS": {
-		"banner": "ca-app-pub-4353954491556133/2576917553",
-		"rewarded": "ca-app-pub-4353954491556133/1032735745",
+		"banner": "ca-app-pub-4353954491556133/8933015295",
+		"rewarded": "ca-app-pub-4353954491556133/6107541406",
 	},
 }
 

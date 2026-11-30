@@ -12,12 +12,12 @@ config_version=5
 
 ; TODO: Thay bằng App ID riêng của Flappy Cat sau khi tạo app mới trên AdMob Console
 general/android/enabled=true
-general/android/app_id="ca-app-pub-4353954491556133~9845205127"
+general/android/app_id="ca-app-pub-4353954491556133~6104059014"
 general/android/enable_r8_optimization=false
 general/android/disable_initialization_optimization=false
 general/android/disable_ad_loading_optimization=false
 general/ios/enabled=true
-general/ios/app_id="ca-app-pub-4353954491556133~5203080893"
+general/ios/app_id="ca-app-pub-4353954491556133~9660160646"
 mediation/applovin=false
 mediation/bidmachine=false
 mediation/chartboost=false
