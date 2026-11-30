@@ -33,6 +33,7 @@ var _toast_tween: Tween
 
 
 func _ready() -> void:
+	_lock_portrait_orientation()
 	_language = I18n.load_saved_language()
 	UiFonts.set_language(_language)
 	_muted = SoundFX.is_muted()
@@ -194,6 +195,8 @@ func _process(delta: float) -> void:
 
 func _notification(what: int) -> void:
 	match what:
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			_lock_portrait_orientation()
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
 			if engine != null:
 				engine.pause_if_playing()
@@ -340,6 +343,11 @@ func _show_toast(key: String) -> void:
 	_toast_tween.tween_interval(2.2)
 	_toast_tween.tween_property(_toast_panel, "modulate:a", 0.0, 0.35)
 	_toast_tween.tween_callback(func() -> void: _toast_panel.visible = false)
+
+
+func _lock_portrait_orientation() -> void:
+	if OS.has_feature("mobile"):
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_PORTRAIT)
 
 
 func _apply_window_title() -> void:
