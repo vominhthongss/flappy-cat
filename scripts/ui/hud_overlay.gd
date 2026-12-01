@@ -161,11 +161,11 @@ func refresh() -> void:
 	_score_label.text = str(_score)
 
 	_mute_icon.setup(PixelIcon.Kind.VOLUME_X if _muted else PixelIcon.Kind.VOLUME)
-	_mute_btn.tooltip_text = "%s (M)" % I18n.t(_lang, "unmuteLabel" if _muted else "muteLabel")
+	_mute_btn.tooltip_text = I18n.t(_lang, "unmuteLabel" if _muted else "muteLabel")
 
 	_pause_btn.visible = show_pause
 	_pause_icon.setup(PixelIcon.Kind.PLAY if _state == GameEngine.State.PAUSED else PixelIcon.Kind.PAUSE)
-	_pause_btn.tooltip_text = "%s (P)" % I18n.t(_lang, "resumeLabel" if _state == GameEngine.State.PAUSED else "pauseLabel")
+	_pause_btn.tooltip_text = I18n.t(_lang, "resumeLabel" if _state == GameEngine.State.PAUSED else "pauseLabel")
 
 	_ready_box.visible = _state == GameEngine.State.READY
 	_ready_label.text = I18n.t(_lang, "reviveReadyPrompt" if _is_revived else "readyPrompt")
