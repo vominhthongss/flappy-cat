@@ -323,7 +323,7 @@ func _on_continue_ad_finished(earned: bool) -> void:
 
 func _on_open_privacy_policy() -> void:
 	SoundFX.play_click()
-	OS.shell_open(AdManager.privacy_policy_url())
+	OS.shell_open("%s?lang=%s" % [AdManager.privacy_policy_url(), _language.replace("_", "-")])
 
 
 func _on_open_ad_options() -> void:
