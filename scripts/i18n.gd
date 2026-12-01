@@ -142,7 +142,7 @@ const TRANSLATIONS := {
 		"chooseCatAria": "ねこを選択",
 		"goldFishHint": "金の魚 +2点",
 		"startBtn": "ゲーム開始",
-		"controlsHint": "タップでジャンプ · 一時停止・サウンドは画面上部",
+		"controlsHint": "タップでジャンプ · 一時停止、サウンドは画面上部",
 		"readyPrompt": "タップしてジャンプ！",
 		"reviveReadyPrompt": "タップしてスコア継続！",
 		"pauseTitle": "一時停止",
