@@ -118,6 +118,9 @@ func _build_ui() -> void:
 	_lang_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var lang_sb := PixelStyleBox.make(Color(20 / 255.0, 38 / 255.0, 7 / 255.0, 0.92), Color("#2b1d12"), 2, 10, 5)
 	var lang_sb_hover := PixelStyleBox.make(Color(34 / 255.0, 62 / 255.0, 12 / 255.0, 0.96), Color("#84cc16"), 2, 10, 5)
+	# Leave room on the right for the drawn caret (font has no ▾ glyph)
+	lang_sb.content_margin_right += 10
+	lang_sb_hover.content_margin_right += 10
 	_lang_btn.add_theme_stylebox_override("normal", lang_sb)
 	_lang_btn.add_theme_stylebox_override("hover", lang_sb_hover)
 	_lang_btn.add_theme_stylebox_override("pressed", lang_sb_hover)
@@ -129,6 +132,19 @@ func _build_ui() -> void:
 	_lang_btn.add_theme_font_size_override("font_size", 12)
 	_lang_btn.pressed.connect(_open_lang_popup)
 	top_row.add_child(_lang_btn)
+	var caret := Control.new()
+	caret.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caret.set_anchors_preset(Control.PRESET_FULL_RECT)
+	caret.draw.connect(func() -> void:
+		var hovered := _lang_btn.is_hovered() or _lang_btn.button_pressed
+		var col := Color("#fef08a") if hovered else Color("#fef6e0")
+		var cx := caret.size.x - 14.0
+		var cy := caret.size.y * 0.5 - 1.0
+		caret.draw_colored_polygon(PackedVector2Array([
+			Vector2(cx - 4, cy - 2), Vector2(cx + 4, cy - 2), Vector2(cx, cy + 3)]), col))
+	_lang_btn.mouse_entered.connect(caret.queue_redraw)
+	_lang_btn.mouse_exited.connect(caret.queue_redraw)
+	_lang_btn.add_child(caret)
 
 	# --- Middle spacer + center column ---
 	var sp1 := Control.new()
@@ -371,7 +387,7 @@ func refresh() -> void:
 	if show_best:
 		_best_label.text = "%s: %d" % [I18n.t(_lang, "bestLabel"), _high_score]
 
-	_lang_btn.text = "%s ▾" % I18n.short_code(_lang)
+	_lang_btn.text = I18n.short_code(_lang)
 	_lang_btn.tooltip_text = I18n.t(_lang, "languageLabel")
 
 	_lockup.text = I18n.t(_lang, "gameTitle")
