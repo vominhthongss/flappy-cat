@@ -74,7 +74,7 @@ enabled=PackedStringArray("res://addons/admob/plugin.cfg")
 
 [gui]
 
-theme/custom_font="res://assets/fonts/ChakraPetch-Medium.ttf"
+theme/custom_font="res://assets/fonts/Galmuri11-subset.ttf"
 
 [internationalization]
 
