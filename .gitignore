@@ -1217,3 +1217,5 @@ android/build/src/instrumented/java/com/godot/game/test/javaclasswrapper/TestCla
 android/build/src/instrumented/res/values/strings.xml
 android/build/src/main/AndroidManifest.xml
 android/build/src/main/java/com/godot/game/GodotApp.java
+builds/android/*
+builds/ios/*
