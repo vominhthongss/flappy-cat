@@ -10,7 +10,6 @@ config_version=5
 
 [admob]
 
-; TODO: Thay bằng App ID riêng của Flappy Cat sau khi tạo app mới trên AdMob Console
 general/android/enabled=true
 general/android/app_id="ca-app-pub-4353954491556133~6104059014"
 general/android/enable_r8_optimization=false
@@ -78,7 +77,6 @@ theme/custom_font="res://assets/fonts/Galmuri11-subset.ttf"
 
 [internationalization]
 
-locale/fallback="en"
 locale/include_text_server_data=true
 
 [rendering]
