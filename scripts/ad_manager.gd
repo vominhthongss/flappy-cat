@@ -16,7 +16,7 @@ signal toast_requested(key: String)
 
 ## false: bản debug/editor tự dùng TEST_IDS; bản release (nộp store) dùng PROD_IDS.
 ## Đổi thành true nếu muốn bản release test nội bộ (TestFlight / Internal Testing) vẫn chạy ads test.
-const FORCE_TEST_IDS := true
+const FORCE_TEST_IDS := false
 const BANNER_ENABLED := true
 ## Khoảng đệm (px ảo, viewport 390 ngang) giữa nút bấm gần nhất và mép trên banner (~20dp).
 const BANNER_GAP := 20.0
@@ -36,8 +36,7 @@ const TEST_IDS := {
 	},
 }
 
-## TODO: Thay bằng Ad Unit ID riêng của Flappy Cat sau khi tạo trên AdMob Console
-## (hiện đang mượn tạm ID của lofi-garden theo yêu cầu).
+## Ad Unit ID riêng của Flappy Cat (AdMob Console).
 const PROD_IDS := {
 	"Android": {
 		"banner": "ca-app-pub-4353954491556133/7424492505",
