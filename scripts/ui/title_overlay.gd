@@ -112,7 +112,7 @@ func _build_ui() -> void:
 
 	# Compact language picker button (opens 7-language modal)
 	_lang_btn = Button.new()
-	_lang_btn.custom_minimum_size = Vector2(56, 36)
+	_lang_btn.custom_minimum_size = Vector2(56, 44)
 	_lang_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_lang_btn.focus_mode = Control.FOCUS_NONE
 	_lang_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -329,7 +329,7 @@ func _build_lang_popup() -> void:
 	for code in I18n.SUPPORTED_LANGS:
 		var btn := Button.new()
 		btn.text = I18n.native_name(code)
-		btn.custom_minimum_size = Vector2(122, 42)
+		btn.custom_minimum_size = Vector2(122, 44)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -340,7 +340,7 @@ func _build_lang_popup() -> void:
 		_lang_popup_btns[code] = btn
 
 	_lang_popup_close = Button.new()
-	_lang_popup_close.custom_minimum_size = Vector2(0, 40)
+	_lang_popup_close.custom_minimum_size = Vector2(0, 44)
 	UiStyles.apply_ghost_btn(_lang_popup_close, 14)
 	_lang_popup_close.pressed.connect(func() -> void:
 		SoundFX.play_click()

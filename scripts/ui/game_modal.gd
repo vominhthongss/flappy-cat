@@ -274,7 +274,7 @@ func _build_gameover_view(parent: Node) -> void:
 	btns.add_child(_over_restart_btn)
 
 	_over_menu_btn = Button.new()
-	_over_menu_btn.custom_minimum_size = Vector2(0, 42)
+	_over_menu_btn.custom_minimum_size = Vector2(0, 44)
 	UiStyles.apply_ghost_btn(_over_menu_btn, 15)
 	_over_menu_btn.pressed.connect(func() -> void: return_title_pressed.emit())
 	btns.add_child(_over_menu_btn)

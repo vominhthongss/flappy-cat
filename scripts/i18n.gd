@@ -422,7 +422,7 @@ static func load_saved_language() -> String:
 	var saved: Variant = Storage.get_value(LANG_STORAGE_KEY, "")
 	if typeof(saved) == TYPE_STRING and SUPPORTED_LANGS.has(saved):
 		return saved
-	return "en"
+	return detect_system_language()
 
 
 static func save_language(lang: String) -> void:
