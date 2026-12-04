@@ -99,7 +99,7 @@ retro,one tap,gold fish,medal,tabby,calico,tuxedo,endless,casual,challenge,high 
 | Mục | Giá trị |
 | --- | --- |
 | Email liên hệ (Google Play bắt buộc, hiện công khai) | **`<ĐIỀN EMAIL>`** — Thông chọn email muốn công khai |
-| Website / Marketing URL | `https://vominhthongss.github.io/flappy-cat/` |
-| Support URL (App Store bắt buộc) | `https://vominhthongss.github.io/flappy-cat/` |
-| Privacy Policy URL | `https://vominhthongss.github.io/flappy-cat/policy.html` |
-| app-ads.txt URL | `https://vominhthongss.github.io/app-ads.txt` |
+| Website / Marketing URL | `https://donutbitestudio.github.io/flappy-cat/` |
+| Support URL (App Store bắt buộc) | `https://donutbitestudio.github.io/flappy-cat/` |
+| Privacy Policy URL | `https://donutbitestudio.github.io/flappy-cat/policy.html` |
+| app-ads.txt URL | `https://donutbitestudio.github.io/app-ads.txt` |

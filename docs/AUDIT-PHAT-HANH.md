@@ -30,9 +30,9 @@
 - [ ] Trong AdMob → **Privacy & messaging**: tạo & bấm **Publish** cả **GDPR message** và **IDFA explainer** (cho hộp ATT trên iOS) cho app Flappy Cat.
 
 ### 2. Website & Link công khai
-- [ ] Publish trang chính sách bảo mật (dựa trên `store/privacy_policy_template.md`, nhớ điền email liên hệ) tại `https://vominhthongss.github.io/flappy-cat/policy.html`.
-- [ ] Publish trang Support/Giới thiệu tại `https://vominhthongss.github.io/flappy-cat/`.
-- [ ] Đảm bảo `https://vominhthongss.github.io/app-ads.txt` mở được và có dòng `google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0`.
+- [ ] Publish trang chính sách bảo mật (dựa trên `store/privacy_policy_template.md`, nhớ điền email liên hệ) tại `https://donutbitestudio.github.io/flappy-cat/policy.html`.
+- [ ] Publish trang Support/Giới thiệu tại `https://donutbitestudio.github.io/flappy-cat/`.
+- [ ] Đảm bảo `https://donutbitestudio.github.io/app-ads.txt` mở được và có dòng `google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0`.
 - [ ] Điền email liên hệ thật vào `store/store_listing.md` và Google Play Console.
 
 ### 3. Build & kiểm tra trên máy thật
