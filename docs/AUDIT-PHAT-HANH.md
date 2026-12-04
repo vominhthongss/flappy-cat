@@ -1,6 +1,6 @@
 # Checklist phát hành trước khi nộp Store — Flappy Cat
 
-**App Name:** Flappy Cat · **Bundle / Package ID:** `com.vominhthongss.flappycat`
+**App Name:** Flappy Cat · **Bundle / Package ID:** `com.donutbitestudio.flappycat`
 **Tài liệu đi kèm:** [KHAI-BAO-QUYEN-RIENG-TU.md](KHAI-BAO-QUYEN-RIENG-TU.md) · [REVIEW-NOTES.md](REVIEW-NOTES.md) · [store_listing.md](../store/store_listing.md) · [STORE_RELEASE.md](../STORE_RELEASE.md).
 
 ## Đã cấu hình sẵn trong repo

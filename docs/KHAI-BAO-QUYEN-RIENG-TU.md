@@ -1,6 +1,6 @@
 # Khai báo quyền riêng tư: Data Safety (Google Play) + App Privacy (Apple) — Flappy Cat
 
-**Trạng thái:** bản nháp đối chiếu cho **Flappy Cat** (`com.vominhthongss.flappycat`), soạn ngày 2026-11-29 theo tài liệu công khai của Google Mobile Ads SDK. Mở lại 2 trang nguồn cuối bài để đối chiếu lần cuối trước khi bấm Gửi.
+**Trạng thái:** bản nháp đối chiếu cho **Flappy Cat** (`com.donutbitestudio.flappycat`), soạn ngày 2026-11-29 theo tài liệu công khai của Google Mobile Ads SDK. Mở lại 2 trang nguồn cuối bài để đối chiếu lần cuối trước khi bấm Gửi.
 
 ## Game tự thu thập gì?
 

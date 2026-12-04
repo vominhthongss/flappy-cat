@@ -1,7 +1,7 @@
 # QA Test Plan — Flappy Cat (`flappy-cat-full`)
 
 - **Date**: `2026-12-03`
-- **Project**: Flappy Cat (`com.vominhthongss.flappycat`, Godot 4.7 GL Compatibility)
+- **Project**: Flappy Cat (`com.donutbitestudio.flappycat`, Godot 4.7 GL Compatibility)
 - **Scope**: 5 core systems (`core-gameplay`, `ui-hud`, `admob-revive`, `i18n-fonts`, `storage-audio`)
 - **QA Config**: `qa.level: minimal` | `team.size: individual` | `automation: collaborative` | `review_mode: solo`
 - **Smoke Check**: `UNKNOWN (no report found)` — proceeding with caution; recommend running `/smoke-check` before sign-off.

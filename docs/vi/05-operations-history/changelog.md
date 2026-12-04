@@ -2,7 +2,7 @@
 
 > **Chuẩn trình bày:** [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · **Ngôn ngữ:** [English](../../en/05-operations-history/changelog.md) | Tiếng Việt
 
-Mọi thay đổi quan trọng của dự án **Flappy Cat** (`com.vominhthongss.flappycat`) được ghi nhận tại đây.
+Mọi thay đổi quan trọng của dự án **Flappy Cat** (`com.donutbitestudio.flappycat`) được ghi nhận tại đây.
 
 ---
 

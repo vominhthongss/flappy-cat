@@ -59,7 +59,7 @@ keytool -genkey -v -keystore flappycat-release.jks -keyalg RSA -keysize 2048 -va
 3. Nhấn **Export Project...**, **bỏ tick `Export With Debug`** và lưu thành `builds/android/flappy-cat.aab`.
 
 ### Thông số Android đã cấu hình sẵn (`export_presets.cfg`)
-- Package: `com.vominhthongss.flappycat`, kiến trúc: `arm64-v8a` + `armeabi-v7a`, `min_sdk = 24`, `target_sdk = 36`.
+- Package: `com.donutbitestudio.flappycat`, kiến trúc: `arm64-v8a` + `armeabi-v7a`, `min_sdk = 24`, `target_sdk = 36`.
 - Adaptive Icon: `android_fg.png`, `android_bg.png`, `android_monochrome.png` (hỗ trợ themed icon Android 13+).
 - Quyền: `INTERNET` và `ACCESS_NETWORK_STATE`; tắt `screen/immersive_mode=false` để thanh điều hướng không che banner ở đáy.
 

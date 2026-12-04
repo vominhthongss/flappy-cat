@@ -46,7 +46,7 @@ Lưu dưới định dạng `ConfigFile` trong section `[save]` (tự động á
 | Thông số | Web (`preset.0`) | Android (`preset.1`) | iOS (`preset.2`) |
 | --- | --- | --- | --- |
 | **Đường dẫn xuất** | `builds/web/index.html` | `builds/android/flappy-cat.aab` | `builds/ios/flappy-cat.xcodeproj` |
-| **Bundle / Package ID** | Không áp dụng | `com.vominhthongss.flappycat` | `com.vominhthongss.flappycat` |
+| **Bundle / Package ID** | Không áp dụng | `com.donutbitestudio.flappycat` | `com.donutbitestudio.flappycat` |
 | **Phiên bản** | Không áp dụng | `code=1`, `name="1.0.0"` | `version="1"`, `short_version="1.0.0"` |
 | **Kiến trúc** | WebAssembly (tắt threads) | `armeabi-v7a`, `arm64-v8a` | `arm64` |
 | **Hệ điều hành** | Trình duyệt WebGL 2 | `min_sdk=24`, `target_sdk=36` | `min_ios_version=14.0`, chỉ iPhone (`family=0`) |

@@ -1,7 +1,7 @@
 # Đặc tả Yêu cầu Phần mềm (SRS) — Flappy Cat
 
 > **Tiêu chuẩn:** ISO/IEC/IEEE 29148 · **Ngôn ngữ:** [English](../../en/01-requirements/srs.md) | Tiếng Việt
-> **Sản phẩm:** Flappy Cat (`com.vominhthongss.flappycat`) · **Phiên bản:** `1.0.0` · **Engine:** Godot 4.7 (`GL Compatibility`)
+> **Sản phẩm:** Flappy Cat (`com.donutbitestudio.flappycat`) · **Phiên bản:** `1.0.0` · **Engine:** Godot 4.7 (`GL Compatibility`)
 
 ---
 

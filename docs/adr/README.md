@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR) — Flappy Cat
 
-Thư mục này lưu giữ các **Architecture Decision Records (ADR)** ghi lại những quyết định kiến trúc quan trọng của dự án **Flappy Cat** (`com.vominhthongss.flappycat`), bối cảnh ra quyết định, các phương án đã cân nhắc và hệ quả cần lưu ý khi bảo trì hoặc mở rộng.
+Thư mục này lưu giữ các **Architecture Decision Records (ADR)** ghi lại những quyết định kiến trúc quan trọng của dự án **Flappy Cat** (`com.donutbitestudio.flappycat`), bối cảnh ra quyết định, các phương án đã cân nhắc và hệ quả cần lưu ý khi bảo trì hoặc mở rộng.
 
 ## Danh sách ADR
 

@@ -2,7 +2,7 @@
 
 > **Format:** [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · **Language:** English | [Tiếng Việt](../../vi/05-operations-history/changelog.md)
 
-All notable changes to **Flappy Cat** (`com.vominhthongss.flappycat`) are documented in this file.
+All notable changes to **Flappy Cat** (`com.donutbitestudio.flappycat`) are documented in this file.
 
 ---
 

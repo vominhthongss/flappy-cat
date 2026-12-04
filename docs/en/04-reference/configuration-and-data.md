@@ -46,7 +46,7 @@ Stored in Godot `ConfigFile` format under `[save]` (automatically persisted to I
 | Parameter | Web (`preset.0`) | Android (`preset.1`) | iOS (`preset.2`) |
 | --- | --- | --- | --- |
 | **Output Path** | `builds/web/index.html` | `builds/android/flappy-cat.aab` | `builds/ios/flappy-cat.xcodeproj` |
-| **Bundle / Package ID** | N/A | `com.vominhthongss.flappycat` | `com.vominhthongss.flappycat` |
+| **Bundle / Package ID** | N/A | `com.donutbitestudio.flappycat` | `com.donutbitestudio.flappycat` |
 | **Version** | N/A | `code=1`, `name="1.0.0"` | `version="1"`, `short_version="1.0.0"` |
 | **Architectures** | WebAssembly (no threads) | `armeabi-v7a`, `arm64-v8a` | `arm64` |
 | **Min / Target OS** | WebGL 2 browser | `min_sdk=24`, `target_sdk=36` | `min_ios_version=14.0`, iPhone only (`family=0`) |

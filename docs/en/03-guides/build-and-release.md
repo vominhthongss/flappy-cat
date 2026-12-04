@@ -59,7 +59,7 @@ keytool -genkey -v -keystore flappycat-release.jks -keyalg RSA -keysize 2048 -va
 3. Click **Export Project...**, **uncheck `Export With Debug`**, and save to `builds/android/flappy-cat.aab`.
 
 ### Pre-configured Android Preset Highlights (`export_presets.cfg`)
-- Package: `com.vominhthongss.flappycat`, ABI: `arm64-v8a` + `armeabi-v7a`, `min_sdk = 24`, `target_sdk = 36`.
+- Package: `com.donutbitestudio.flappycat`, ABI: `arm64-v8a` + `armeabi-v7a`, `min_sdk = 24`, `target_sdk = 36`.
 - Adaptive Icons: `android_fg.png`, `android_bg.png`, `android_monochrome.png` (Android 13+ themed icons).
 - Permissions: `INTERNET` and `ACCESS_NETWORK_STATE`; `screen/immersive_mode=false` so system navigation bars never overlap the bottom banner.
 
