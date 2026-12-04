@@ -107,6 +107,7 @@ func _build_scene() -> void:
 	_title_overlay.start_pressed.connect(_on_start)
 	_title_overlay.privacy_policy_pressed.connect(_on_open_privacy_policy)
 	_title_overlay.ad_options_pressed.connect(_on_open_ad_options)
+	_title_overlay.support_pressed.connect(_on_open_support)
 	_stage.add_child(_title_overlay)
 
 	# Perimeter HUD (above title so top-right Mute button stays clickable)
@@ -323,7 +324,12 @@ func _on_continue_ad_finished(earned: bool) -> void:
 
 func _on_open_privacy_policy() -> void:
 	SoundFX.play_click()
-	OS.shell_open("%s#%s" % [AdManager.privacy_policy_url(), _language.replace("_", "-")])
+	OS.shell_open(AdManager.privacy_policy_url(_language))
+
+
+func _on_open_support() -> void:
+	SoundFX.play_click()
+	OS.shell_open(AdManager.support_url(_language))
 
 
 func _on_open_ad_options() -> void:

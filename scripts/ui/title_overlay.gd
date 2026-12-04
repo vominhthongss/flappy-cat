@@ -8,6 +8,7 @@ signal skin_selected(skin: String)
 signal start_pressed
 signal privacy_policy_pressed
 signal ad_options_pressed
+signal support_pressed
 
 const SKIN_IDS := ["ginger", "calico", "tuxedo"]
 
@@ -29,6 +30,7 @@ var _start_btn: Button
 var _controls_label: Label
 var _privacy_btn: Button
 var _ad_options_btn: Button
+var _support_btn: Button
 
 # Language picker overlay (full rect inside TitleOverlay)
 var _lang_popup: ColorRect
@@ -272,6 +274,10 @@ func _build_ui() -> void:
 	_privacy_btn.pressed.connect(func() -> void: privacy_policy_pressed.emit())
 	legal_row.add_child(_privacy_btn)
 
+	_support_btn = _make_footer_link_btn()
+	_support_btn.pressed.connect(func() -> void: support_pressed.emit())
+	legal_row.add_child(_support_btn)
+
 	_ad_options_btn = _make_footer_link_btn()
 	_ad_options_btn.pressed.connect(func() -> void: ad_options_pressed.emit())
 	legal_row.add_child(_ad_options_btn)
@@ -414,6 +420,7 @@ func refresh() -> void:
 	_start_btn.text = I18n.t(_lang, "startBtn")
 	_controls_label.text = I18n.t(_lang, "controlsHint")
 	_privacy_btn.text = I18n.t(_lang, "privacyPolicyBtn")
+	_support_btn.text = I18n.t(_lang, "supportBtn")
 	_ad_options_btn.text = I18n.t(_lang, "adOptionsBtn")
 	_ad_options_btn.visible = _show_ad_options
 

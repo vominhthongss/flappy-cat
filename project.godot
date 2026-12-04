@@ -40,6 +40,7 @@ mediation/vungle=false
 developer="vominhthongss"
 website="https://vominhthongss.github.io"
 privacy_policy_path="/flappy-cat/policy.html"
+support_path="/flappy-cat/"
 
 [application]
 
