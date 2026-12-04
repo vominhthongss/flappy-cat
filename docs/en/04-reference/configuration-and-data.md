@@ -21,7 +21,7 @@
 | `rendering/renderer/rendering_method` (+ `.mobile`) | `"gl_compatibility"` | Unified OpenGL ES 3 / WebGL 2 renderer |
 | `rendering/environment/defaults/default_clear_color` | `#122117` | Dark forest outer backdrop |
 | `app_info/developer` | `"vominhthongss"` | Developer handle |
-| `app_info/website` | `"https://vominhthongss.github.io"` | Base URL for Privacy Policy & `app-ads.txt` |
+| `app_info/website` | `"https://donutbitestudio.github.io"` | Base URL for Privacy Policy & `app-ads.txt` |
 | `app_info/privacy_policy_path` | `"/flappy-cat/policy.html"` | Relative privacy policy path |
 | `editor_plugins/enabled` | `["res://addons/admob/plugin.cfg"]` | Enables Poing AdMob plugin |
 | `admob/general/android/enabled` & `ios/enabled` | `true` | Enables native AdMob mobile integration |

@@ -45,7 +45,7 @@ Trong quá trình tạo screenshot tự động trên macOS, việc chụp trự
 - Không làm tăng dung lượng ứng dụng nhờ `store/.gdignore` và `exclude_filter`.
 
 ### Đánh đổi & Ràng buộc cần lưu ý
-- Trước khi nộp chính thức cần hoàn tất các mục thủ công trong `STORE_RELEASE.md` và `docs/AUDIT-PHAT-HANH.md`: thay AdMob ID thật, điền email liên hệ vào chính sách quyền riêng tư, xuất bản `policy.html` và `app-ads.txt` lên `https://vominhthongss.github.io/`, đồng thời kiểm tra lại `AndroidManifest.xml` và `PrivacyInfo.xcprivacy` sinh ra sau khi export mobile.
+- Trước khi nộp chính thức cần hoàn tất các mục thủ công trong `STORE_RELEASE.md` và `docs/AUDIT-PHAT-HANH.md`: thay AdMob ID thật, điền email liên hệ vào chính sách quyền riêng tư, xuất bản `policy.html` và `app-ads.txt` lên `https://donutbitestudio.github.io/`, đồng thời kiểm tra lại `AndroidManifest.xml` và `PrivacyInfo.xcprivacy` sinh ra sau khi export mobile.
 - Script `tools/make_store_screenshots.sh` được viết tương thích với Bash 3.2 mặc định trên macOS (`${RUN[@]+"${RUN[@]}"}` dưới `set -u`).
 
 ## Tài liệu & Mã nguồn liên quan
