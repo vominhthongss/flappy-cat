@@ -12,7 +12,7 @@
 | App Store: iPhone 6.9" (cỡ lớn, tùy chọn) | `store/screenshots/iphone_6.9/vi/`, `.../en/` | 5 ảnh 1290×2796 |
 
 Thứ tự ảnh chụp:
-1. `01_title.png` — Màn hình chính & chọn giống mèo (7 ngôn ngữ)
+1. `01_title.png` — Màn hình chính & chọn giống mèo (9 ngôn ngữ)
 2. `02_morning_play.png` — Rừng trúc buổi sáng + ăn Cá Vàng (+2 điểm)
 3. `03_sunset_moving.png` — Hoàng hôn + ống tre di chuyển (Mèo Tam Thể)
 4. `04_night_lantern.png` — Đêm trăng sao + đom đóm (Mèo Mực)
@@ -49,7 +49,7 @@ Chạm nhẹ vào màn hình để giúp chú mèo đáng yêu vỗ nhịp bay q
 • Chu kỳ 3 khung cảnh tuyệt đẹp: Rừng Trúc Bình Minh, Hoàng Hôn Vàng, Đêm Trăng Sao
 • Thu thập 4 cấp huy chương: Đồng, Bạc, Vàng và Bạch Kim
 • Lỡ va chạm? Xem quảng cáo ngắn tùy chọn để tiếp tục giữ nguyên chuỗi điểm (1 lần mỗi lượt)
-• Hỗ trợ 7 ngôn ngữ: Tiếng Việt, English, 日本語, 繁體中文, 简体中文, 한국어, ไทย
+• Hỗ trợ 9 ngôn ngữ: Tiếng Việt, English, 日本語, 繁體中文, 简体中文, 한국어, ไทย, Français, Deutsch
 
 Chơi nhanh mọi lúc mọi nơi — không cần tài khoản, không cần đăng nhập. Bạn có thể đạt huy chương Bạch Kim không?
 
@@ -81,7 +81,7 @@ Tap anywhere to guide your nimble pixel cat through swaying bamboo pipes. Easy t
 • Dynamic 3-biome progression: Morning Bamboo Mist, Golden Hour Sunset, and Moonlit Lantern Night
 • Earn 4 classic medals: Bronze, Silver, Gold, and Platinum
 • Clip a pipe on a great run? Optionally watch a short rewarded ad to keep your streak alive (once per run)
-• Available in 7 languages: English, Vietnamese, Japanese, Traditional Chinese, Simplified Chinese, Korean, and Thai
+• Available in 9 languages: English, Vietnamese, Japanese, Traditional Chinese, Simplified Chinese, Korean, Thai, French, and German
 
 No account, no login — jump straight into the grove. Can you reach the Platinum medal?
 

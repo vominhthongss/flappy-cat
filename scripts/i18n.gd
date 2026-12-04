@@ -1,10 +1,10 @@
 class_name I18n
 extends RefCounted
-## Localization for Flappy Cat (7 languages: EN, VI, JA, ZH-TW, ZH-CN, KO, TH).
+## Localization for Flappy Cat (9 languages: EN, VI, JA, ZH-TW, ZH-CN, KO, TH, FR, DE).
 
 const LANG_STORAGE_KEY := "bamboo_cat_lang_v1"
 
-const SUPPORTED_LANGS := ["en", "vi", "ja", "zh_TW", "zh_CN", "ko", "th"]
+const SUPPORTED_LANGS := ["en", "vi", "ja", "zh_TW", "zh_CN", "ko", "th", "fr", "de"]
 
 const NATIVE_NAMES := {
 	"en": "English",
@@ -14,6 +14,8 @@ const NATIVE_NAMES := {
 	"zh_CN": "简体中文",
 	"ko": "한국어",
 	"th": "ไทย",
+	"fr": "Français",
+	"de": "Deutsch",
 }
 
 const SHORT_CODES := {
@@ -24,6 +26,8 @@ const SHORT_CODES := {
 	"zh_CN": "简体",
 	"ko": "한국어",
 	"th": "ไทย",
+	"fr": "FR",
+	"de": "DE",
 }
 
 const TRANSLATIONS := {
@@ -60,6 +64,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "Keep your streak? (1x per run)",
 		"continueAdBtn": "▶ CONTINUE (WATCH AD)",
 		"privacyPolicyBtn": "Privacy",
+		"supportBtn": "Support",
 		"adOptionsBtn": "Ad Choices",
 		"adLoading": "Ad is loading, please try again...",
 		"adNotReady": "Ad not available right now.",
@@ -113,6 +118,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "Giữ nguyên chuỗi điểm? (1 lần/lượt)",
 		"continueAdBtn": "▶ TIẾP TỤC (XEM QUẢNG CÁO)",
 		"privacyPolicyBtn": "Quyền riêng tư",
+		"supportBtn": "Hỗ trợ",
 		"adOptionsBtn": "Tùy chọn quảng cáo",
 		"adLoading": "Đang tải quảng cáo, thử lại sau giây lát...",
 		"adNotReady": "Hiện chưa có quảng cáo khả dụng.",
@@ -166,6 +172,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "記録をキープして続けますか？(1回まで)",
 		"continueAdBtn": "▶ 広告を見てコンティニュー",
 		"privacyPolicyBtn": "プライバシー",
+		"supportBtn": "Support",
 		"adOptionsBtn": "広告設定",
 		"adLoading": "広告を読み込み中です。少し待って再試行してください",
 		"adNotReady": "現在広告を利用できません。",
@@ -219,6 +226,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "要保留目前分數繼續嗎？(每局限1次)",
 		"continueAdBtn": "▶ 看廣告復活繼續",
 		"privacyPolicyBtn": "隱私權",
+		"supportBtn": "Support",
 		"adOptionsBtn": "廣告選項",
 		"adLoading": "廣告載入中，請稍後再試...",
 		"adNotReady": "目前沒有可用的廣告。",
@@ -272,6 +280,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "要保留当前分数继续吗？(每局限1次)",
 		"continueAdBtn": "▶ 看广告复活继续",
 		"privacyPolicyBtn": "隐私政策",
+		"supportBtn": "Support",
 		"adOptionsBtn": "广告选项",
 		"adLoading": "广告加载中，请稍后再试...",
 		"adNotReady": "当前没有可用的广告。",
@@ -325,6 +334,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "점수를 유지하고 이어할까요? (판당 1회)",
 		"continueAdBtn": "▶ 광고 보고 이어하기",
 		"privacyPolicyBtn": "개인정보",
+		"supportBtn": "Support",
 		"adOptionsBtn": "광고 설정",
 		"adLoading": "광고를 불러오는 중입니다. 잠시 후 다시 시도하세요.",
 		"adNotReady": "지금은 광고를 이용할 수 없습니다.",
@@ -378,6 +388,7 @@ const TRANSLATIONS := {
 		"continuePrompt": "เก็บคะแนนเดิมไว้เล่นต่อไหม? (1 ครั้ง/รอบ)",
 		"continueAdBtn": "▶ ดูโฆษณาเพื่อเล่นต่อ",
 		"privacyPolicyBtn": "ความเป็นส่วนตัว",
+		"supportBtn": "ฝ่ายช่วยเหลือ",
 		"adOptionsBtn": "ตั้งค่าโฆษณา",
 		"adLoading": "กำลังโหลดโฆษณา กรุณาลองใหม่อีกครั้ง...",
 		"adNotReady": "ยังไม่มีโฆษณาพร้อมใช้งานในขณะนี้",
@@ -398,6 +409,114 @@ const TRANSLATIONS := {
 			"tuxedo": "แมวทักซิโด้",
 		},
 	},
+	"fr": {
+		"docTitle": "Flappy Cat — Arcade pixel art 2D",
+		"gameTitle": "FLAPPY CAT",
+		"groveTag": "Bambouseraie",
+		"bestLabel": "Record",
+		"chooseCat": "Choisis ton chat",
+		"chooseCatAria": "Choisir le chat compagnon",
+		"goldFishHint": "Poisson d'or +2 pts",
+		"startBtn": "JOUER",
+		"controlsHint": "Touche pour sauter · Pause et son en haut",
+		"readyPrompt": "TOUCHE POUR SAUTER !",
+		"reviveReadyPrompt": "TOUCHE POUR GARDER TA SÉRIE !",
+		"pauseTitle": "PAUSE",
+		"currentScore": "Score actuel",
+		"resumeBtn": "REPRENDRE",
+		"playAgainBtn": "REJOUER",
+		"mainMenuBtn": "MENU PRINCIPAL",
+		"gameOverTitle": "PERDU !",
+		"medalLabel": "Médaille",
+		"scoreLabel": "Score",
+		"newBadge": "NOUVEAU !",
+		"pipesCleared": "Tuyaux franchis",
+		"goldFishLabel": "Poissons d'or",
+		"muteLabel": "Couper le son",
+		"unmuteLabel": "Activer le son",
+		"pauseLabel": "Pause",
+		"resumeLabel": "Reprendre",
+		"languageLabel": "Langue",
+		"chooseLanguageTitle": "LANGUE",
+		"closeBtn": "FERMER",
+		"continuePrompt": "Garder ta série ? (1x par partie)",
+		"continueAdBtn": "▶ CONTINUER (VOIR UNE PUB)",
+		"privacyPolicyBtn": "Confidentialité",
+		"supportBtn": "Assistance",
+		"adOptionsBtn": "Choix pub",
+		"adLoading": "Chargement de la pub, réessaie...",
+		"adNotReady": "Pub indisponible pour le moment.",
+		"adSimulated": "Pub récompensée simulée...\nTon chat revient !",
+		"adPrivacyMobileOnly": "Les options de pub sont disponibles sur mobile uniquement.",
+		"adPrivacyFailed": "Impossible d'ouvrir les options de pub.",
+		"fishPopup": "+2 POISSON D'OR !",
+		"milestonePopup": "%d PTS !",
+		"medals": {
+			"bronze": "Bronze",
+			"silver": "Argent",
+			"gold": "Or",
+			"platinum": "Platine",
+		},
+		"catSkins": {
+			"ginger": "Tigré roux",
+			"calico": "Chat calico",
+			"tuxedo": "Chat smoking",
+		},
+	},
+	"de": {
+		"docTitle": "Flappy Cat — 2D-Pixel-Art-Arcade",
+		"gameTitle": "FLAPPY CAT",
+		"groveTag": "Bambushain",
+		"bestLabel": "Rekord",
+		"chooseCat": "Wähle deine Katze",
+		"chooseCatAria": "Katzenbegleiter wählen",
+		"goldFishHint": "Goldfisch +2 Pkt.",
+		"startBtn": "SPIEL STARTEN",
+		"controlsHint": "Tippen zum Springen · Pause und Ton oben",
+		"readyPrompt": "TIPPEN ZUM SPRINGEN!",
+		"reviveReadyPrompt": "TIPPEN, UM DIE SERIE ZU HALTEN!",
+		"pauseTitle": "PAUSE",
+		"currentScore": "Aktuelle Punkte",
+		"resumeBtn": "WEITER",
+		"playAgainBtn": "NOCHMAL",
+		"mainMenuBtn": "HAUPTMENÜ",
+		"gameOverTitle": "GAME OVER!",
+		"medalLabel": "Medaille",
+		"scoreLabel": "Punkte",
+		"newBadge": "NEU!",
+		"pipesCleared": "Rohre geschafft",
+		"goldFishLabel": "Goldfische",
+		"muteLabel": "Ton aus",
+		"unmuteLabel": "Ton an",
+		"pauseLabel": "Pause",
+		"resumeLabel": "Weiter",
+		"languageLabel": "Sprache",
+		"chooseLanguageTitle": "SPRACHE",
+		"closeBtn": "SCHLIESSEN",
+		"continuePrompt": "Serie halten? (1x pro Runde)",
+		"continueAdBtn": "▶ WEITER (WERBUNG ANSEHEN)",
+		"privacyPolicyBtn": "Datenschutz",
+		"supportBtn": "Support",
+		"adOptionsBtn": "Werbeoptionen",
+		"adLoading": "Werbung wird geladen, bitte erneut versuchen...",
+		"adNotReady": "Werbung gerade nicht verfügbar.",
+		"adSimulated": "Simulierte Belohnungswerbung...\nDeine Katze kommt zurück!",
+		"adPrivacyMobileOnly": "Werbe-Datenschutzoptionen gibt es nur auf dem Handy.",
+		"adPrivacyFailed": "Werbe-Datenschutzoptionen konnten nicht geöffnet werden.",
+		"fishPopup": "+2 GOLDFISCH!",
+		"milestonePopup": "%d PKT.!",
+		"medals": {
+			"bronze": "Bronze",
+			"silver": "Silber",
+			"gold": "Gold",
+			"platinum": "Platin",
+		},
+		"catSkins": {
+			"ginger": "Rote Tigerkatze",
+			"calico": "Glückskatze",
+			"tuxedo": "Smokingkatze",
+		},
+	},
 }
 
 
@@ -411,6 +530,10 @@ static func detect_system_language() -> String:
 		return "ko"
 	if loc.begins_with("th"):
 		return "th"
+	if loc.begins_with("fr"):
+		return "fr"
+	if loc.begins_with("de"):
+		return "de"
 	if loc.begins_with("zh"):
 		if loc.find("TW") != -1 or loc.find("HK") != -1 or loc.find("MO") != -1 or loc.find("Hant") != -1:
 			return "zh_TW"

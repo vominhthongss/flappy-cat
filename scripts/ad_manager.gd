@@ -73,10 +73,20 @@ static func use_test_ids() -> bool:
 	return FORCE_TEST_IDS or OS.is_debug_build()
 
 
-static func privacy_policy_url() -> String:
+static func privacy_policy_url(lang: String = "") -> String:
+	return _site_page_url("app_info/privacy_policy_path", "/flappy-cat/policy.html", lang)
+
+
+static func support_url(lang: String = "") -> String:
+	return _site_page_url("app_info/support_path", "/flappy-cat/", lang)
+
+
+## website + path, plus ?lang=xx (game language code, e.g. zh_CN) so the page opens in the same language.
+static func _site_page_url(setting: String, default_path: String, lang: String) -> String:
 	var site := String(ProjectSettings.get_setting("app_info/website", "https://vominhthongss.github.io"))
-	var path := String(ProjectSettings.get_setting("app_info/privacy_policy_path", "/flappy-cat/policy.html"))
-	return site.rstrip("/") + "/" + path.lstrip("/")
+	var path := String(ProjectSettings.get_setting(setting, default_path))
+	var url := site.rstrip("/") + "/" + path.lstrip("/")
+	return url + "?lang=" + lang.uri_encode() if lang != "" else url
 
 
 func _ready() -> void:
