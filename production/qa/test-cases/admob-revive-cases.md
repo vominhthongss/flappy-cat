@@ -49,7 +49,7 @@
 
 **Expected Result**:
 - Trên mobile EEA: UMP consent form xuất hiện trước khi khởi tạo MobileAds SDK; sau khi xong, nút **Ad Choices** hiển thị và mở lại được form khi bấm.
-- Nút **Privacy** mở trình duyệt ngoài tới đúng URL `https://donutbitestudio.github.io/flappy-cat/policy.html#<lang>` (với `_` đổi thành `-`, ví dụ `#zh-TW`).
+- Nút **Privacy** mở trình duyệt ngoài tới đúng URL `https://vominhthongss.github.io/flappy-cat/policy.html#<lang>` (với `_` đổi thành `-`, ví dụ `#zh-TW`).
 - Trên Desktop/Web: `Ad Choices` không hiển thị thừa; nếu gọi `show_privacy_options()` khi không có plugin sẽ phát toast `adPrivacyMobileOnly`.
 
 **Pass Criteria**:

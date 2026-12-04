@@ -17,9 +17,9 @@ Trước khi xuất bản build chính thức nộp Google Play hoặc App Store
 4. Kiểm tra `FORCE_TEST_IDS := false` trong [scripts/ad_manager.gd](../../../scripts/ad_manager.gd) (chỉ bật `true` nếu muốn bản release thử nội bộ trên TestFlight / Internal Testing vẫn hiện quảng cáo thử nghiệm).
 5. Trong **AdMob → Privacy & messaging**, tạo và bấm **Publish** cả **GDPR message** và **IDFA explainer** (cho hộp ATT trên iOS) cho Flappy Cat.
 6. Kiểm tra các đường dẫn công khai hoạt động:
-   - Chính sách bảo mật: `https://donutbitestudio.github.io/flappy-cat/policy.html`
-   - Trang hỗ trợ / Giới thiệu: `https://donutbitestudio.github.io/flappy-cat/`
-   - `app-ads.txt`: `https://donutbitestudio.github.io/app-ads.txt` (có dòng `google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0`).
+   - Chính sách bảo mật: `https://vominhthongss.github.io/flappy-cat/policy.html`
+   - Trang hỗ trợ / Giới thiệu: `https://vominhthongss.github.io/flappy-cat/`
+   - `app-ads.txt`: `https://vominhthongss.github.io/app-ads.txt` (có dòng `google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0`).
 
 ---
 

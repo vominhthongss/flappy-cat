@@ -19,7 +19,7 @@ Kiểm tra đủ 3 điều kiện của `GameEngine.can_revive()` và `GameModal
 ### Hỏi: Quảng cáo thật không tải hoặc báo "Đang tải quảng cáo" trên bản release Android/iOS.
 1. Kiểm tra đã thay App ID mượn tạm từ `lofi-garden` trong `project.godot` (`[admob]`) và `PROD_IDS` trong `scripts/ad_manager.gd` bằng mã riêng của **Flappy Cat** chưa.
 2. Kiểm tra `FORCE_TEST_IDS := false` trong `scripts/ad_manager.gd`, và khi export đã **bỏ tick `Export With Debug`**.
-3. Đảm bảo `https://donutbitestudio.github.io/app-ads.txt` truy cập được; Ad Unit mới tạo có thể mất vài giờ mới bắt đầu phân phối quảng cáo thật.
+3. Đảm bảo `https://vominhthongss.github.io/app-ads.txt` truy cập được; Ad Unit mới tạo có thể mất vài giờ mới bắt đầu phân phối quảng cáo thật.
 4. Kiểm tra thiết bị có mạng và đã hoàn tất bước đồng ý UMP (`AdManager.can_request_ads() == true`).
 
 ### Hỏi: App Store từ chối duyệt vì mục 5.1.2 (ATT / Tracking).

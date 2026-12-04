@@ -13,7 +13,7 @@ Mọi thay đổi quan trọng của dự án **Flappy Cat** (`com.donutbitestud
 
 ### Hạng mục chờ hoàn tất trước khi nộp Store chính thức
 - Thay AdMob App ID (`project.godot`) và Ad Unit ID (`scripts/ad_manager.gd`) đang mượn tạm từ `lofi-garden` bằng mã production riêng của Flappy Cat.
-- Xuất bản trang Chính sách bảo mật (`policy.html`), trang giới thiệu và `app-ads.txt` lên `https://donutbitestudio.github.io/`, và gắn link video quay máy thật vào `docs/REVIEW-NOTES.md`.
+- Xuất bản trang Chính sách bảo mật (`policy.html`), trang giới thiệu và `app-ads.txt` lên `https://vominhthongss.github.io/`, và gắn link video quay máy thật vào `docs/REVIEW-NOTES.md`.
 
 ---
 

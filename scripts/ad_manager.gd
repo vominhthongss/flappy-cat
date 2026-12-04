@@ -83,7 +83,7 @@ static func support_url(lang: String = "") -> String:
 
 ## website + path, plus ?lang=xx (game language code, e.g. zh_CN) so the page opens in the same language.
 static func _site_page_url(setting: String, default_path: String, lang: String) -> String:
-	var site := String(ProjectSettings.get_setting("app_info/website", "https://donutbitestudio.github.io"))
+	var site := String(ProjectSettings.get_setting("app_info/website", "https://vominhthongss.github.io"))
 	var path := String(ProjectSettings.get_setting(setting, default_path))
 	var url := site.rstrip("/") + "/" + path.lstrip("/")
 	return url + "?lang=" + lang.uri_encode() if lang != "" else url

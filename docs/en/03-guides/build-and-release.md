@@ -17,9 +17,9 @@ Before producing any public release binary for Google Play or App Store, replace
 4. Confirm `FORCE_TEST_IDS := false` in [scripts/ad_manager.gd](../../../scripts/ad_manager.gd) (keep `true` only for internal TestFlight / Internal Testing builds if you want test ads on release-signed binaries).
 5. In **AdMob → Privacy & messaging**, create and **Publish** both the **GDPR message** and the **IDFA explainer** (iOS ATT) for Flappy Cat.
 6. Verify public URLs are live:
-   - Privacy Policy: `https://donutbitestudio.github.io/flappy-cat/policy.html`
-   - Support / Landing: `https://donutbitestudio.github.io/flappy-cat/`
-   - `app-ads.txt`: `https://donutbitestudio.github.io/app-ads.txt` (containing `google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0`).
+   - Privacy Policy: `https://vominhthongss.github.io/flappy-cat/policy.html`
+   - Support / Landing: `https://vominhthongss.github.io/flappy-cat/`
+   - `app-ads.txt`: `https://vominhthongss.github.io/app-ads.txt` (containing `google.com, pub-4353954491556133, DIRECT, f08c47fec0942fa0`).
 
 ---
 

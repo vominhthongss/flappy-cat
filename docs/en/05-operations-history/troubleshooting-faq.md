@@ -19,7 +19,7 @@ Check all three conditions required by `GameEngine.can_revive()` and `GameModal.
 ### Q: Real ads do not load or show "Ad is loading" on Android/iOS release builds.
 1. Verify you replaced the placeholder `lofi-garden` App IDs in `project.godot` (`[admob]`) and `PROD_IDS` in `scripts/ad_manager.gd` with **Flappy Cat's** own AdMob IDs.
 2. Confirm `FORCE_TEST_IDS := false` in `scripts/ad_manager.gd`, and export **without** `Export With Debug`.
-3. Ensure `https://donutbitestudio.github.io/app-ads.txt` is live and reachable; newly created AdMob units can take several hours to start serving live inventory.
+3. Ensure `https://vominhthongss.github.io/app-ads.txt` is live and reachable; newly created AdMob units can take several hours to start serving live inventory.
 4. Confirm the device has internet access and that UMP consent was completed (`AdManager.can_request_ads() == true`).
 
 ### Q: Apple App Review rejected the build under Guideline 5.1.2 (ATT / Tracking).

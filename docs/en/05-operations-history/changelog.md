@@ -13,7 +13,7 @@ All notable changes to **Flappy Cat** (`com.donutbitestudio.flappycat`) are docu
 
 ### Pending Before Public Store Release
 - Replace placeholder `lofi-garden` AdMob App IDs (`project.godot`) and Ad Unit IDs (`scripts/ad_manager.gd`) with dedicated Flappy Cat production IDs.
-- Publish live Privacy Policy (`policy.html`), Support page, and `app-ads.txt` on `https://donutbitestudio.github.io/`, and attach physical-device demo video URL to `docs/REVIEW-NOTES.md`.
+- Publish live Privacy Policy (`policy.html`), Support page, and `app-ads.txt` on `https://vominhthongss.github.io/`, and attach physical-device demo video URL to `docs/REVIEW-NOTES.md`.
 
 ---
 

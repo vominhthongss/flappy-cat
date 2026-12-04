@@ -18,7 +18,7 @@ Thực hiện đầy đủ bảng kiểm dưới đây trước mỗi lần uplo
 | --- | --- | --- |
 | **G1. AdMob IDs** | Đã thay App ID riêng của Flappy Cat trong `project.godot` và Ad Unit ID trong `scripts/ad_manager.gd` (`PROD_IDS`); đảm bảo `FORCE_TEST_IDS := false`. | Kiểm tra `PROD_IDS` & `[admob]` |
 | **G2. UMP & ATT** | Đã tạo và bấm **Publish** cả **GDPR message** lẫn **IDFA explainer** trong AdMob → Privacy & messaging. | AdMob Console |
-| **G3. Liên kết Web** | `https://donutbitestudio.github.io/flappy-cat/policy.html`, `/flappy-cat/` và `/app-ads.txt` trả HTTP 200, có email liên hệ thật và mã `pub-4353954491556133`. | Trình duyệt / `curl -I` |
+| **G3. Liên kết Web** | `https://vominhthongss.github.io/flappy-cat/policy.html`, `/flappy-cat/` và `/app-ads.txt` trả HTTP 200, có email liên hệ thật và mã `pub-4353954491556133`. | Trình duyệt / `curl -I` |
 | **G4. Tăng phiên bản** | Tăng `version/code` (Android) và `application/version` (iOS) trong `export_presets.cfg`; cập nhật `config/version` trong `project.godot`. | Diff `project.godot` & `export_presets.cfg` |
 | **G5. Kiểm thử máy thật** | Trên điện thoại Android & iOS thật: kiểm tra hộp ATT (iOS), banner CHỈ hiện ở Menu/Pause/Game Over, ẩn hoàn toàn ở READY/PLAYING, hồi sinh giữ nguyên điểm + 1.5 s bất tử, âm thanh tự tắt lúc chiếu ads và bật lại sau đó. | QA trên máy thật |
 | **G6. Audit Manifest sau export** | Manifest Android cuối có `com.google.android.gms.permission.AD_ID`; `PrivacyInfo.xcprivacy` trên iOS có `NSPrivacyTracking = true` + đủ 6 mục dữ liệu AdMob. | Kiểm tra gói AAB / Xcode |
