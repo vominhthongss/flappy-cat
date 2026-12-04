@@ -13,7 +13,7 @@ Trong quá trình tạo screenshot tự động trên macOS, việc chụp trự
 ## Quyết định
 
 1. **Chuẩn hóa cấu hình `export_presets.cfg` cho 3 nền tảng:**
-   - **Định danh thống nhất:** `com.vominhthongss.flappycat`, tên ứng dụng `Flappy Cat`.
+   - **Định danh thống nhất:** `com.donutbitestudio.flappycat`, tên ứng dụng `Flappy Cat`.
    - **Android:** `target_sdk="36"`, `min_sdk="24"`, chỉ bật 2 quyền cần thiết cho AdMob (`INTERNET`, `ACCESS_NETWORK_STATE`), tắt `immersive_mode=false`, gắn icon thích ứng đơn sắc `assets/icons/android_monochrome.png` (`432×432`).
    - **iOS:** `min_ios_version="14.0"`, khai báo `NSUserTrackingUsageDescription` song ngữ VI+EN, bật `privacy/tracking_enabled=true` và khai báo đầy đủ 6 hạng mục dữ liệu của AdMob cho `PrivacyInfo.xcprivacy` (`coarse_location`, `device_id`, `product_interaction`, `advertising_data`, `crash_data`, `performance_data`), gắn icon `assets/icons/icon_1024.png`.
    - **Bộ lọc loại trừ (Exclude filters):** Loại trừ `store/*`, `docs/*`, `tools/*`, `builds/*`, tài liệu `.md` và các thư mục sample/csharp/skills của plugin AdMob khỏi bản build (Web loại trừ toàn bộ `addons/*`).
@@ -45,7 +45,7 @@ Trong quá trình tạo screenshot tự động trên macOS, việc chụp trự
 - Không làm tăng dung lượng ứng dụng nhờ `store/.gdignore` và `exclude_filter`.
 
 ### Đánh đổi & Ràng buộc cần lưu ý
-- Trước khi nộp chính thức cần hoàn tất các mục thủ công trong `STORE_RELEASE.md` và `docs/AUDIT-PHAT-HANH.md`: thay AdMob ID thật, điền email liên hệ vào chính sách quyền riêng tư, xuất bản `policy.html` và `app-ads.txt` lên `https://vominhthongss.github.io/`, đồng thời kiểm tra lại `AndroidManifest.xml` và `PrivacyInfo.xcprivacy` sinh ra sau khi export mobile.
+- Trước khi nộp chính thức cần hoàn tất các mục thủ công trong `STORE_RELEASE.md` và `docs/AUDIT-PHAT-HANH.md`: thay AdMob ID thật, điền email liên hệ vào chính sách quyền riêng tư, xuất bản `policy.html` và `app-ads.txt` lên `https://donutbitestudio.github.io/`, đồng thời kiểm tra lại `AndroidManifest.xml` và `PrivacyInfo.xcprivacy` sinh ra sau khi export mobile.
 - Script `tools/make_store_screenshots.sh` được viết tương thích với Bash 3.2 mặc định trên macOS (`${RUN[@]+"${RUN[@]}"}` dưới `set -u`).
 
 ## Tài liệu & Mã nguồn liên quan

@@ -1,7 +1,7 @@
 # Software Design & Architecture Document (SDD) — Flappy Cat
 
 > **Standard:** arc42 / IEEE 1016 · **Language:** English | [Tiếng Việt](../../vi/02-architecture-design/sdd.md)
-> **Product:** Flappy Cat (`com.vominhthongss.flappycat`) · **Engine:** Godot 4.7 (`GL Compatibility`)
+> **Product:** Flappy Cat (`com.donutbitestudio.flappycat`) · **Engine:** Godot 4.7 (`GL Compatibility`)
 
 ---
 

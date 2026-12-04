@@ -21,7 +21,7 @@
 | `rendering/renderer/rendering_method` (+ `.mobile`) | `"gl_compatibility"` | Unified OpenGL ES 3 / WebGL 2 renderer |
 | `rendering/environment/defaults/default_clear_color` | `#122117` | Dark forest outer backdrop |
 | `app_info/developer` | `"vominhthongss"` | Developer handle |
-| `app_info/website` | `"https://vominhthongss.github.io"` | Base URL for Privacy Policy & `app-ads.txt` |
+| `app_info/website` | `"https://donutbitestudio.github.io"` | Base URL for Privacy Policy & `app-ads.txt` |
 | `app_info/privacy_policy_path` | `"/flappy-cat/policy.html"` | Relative privacy policy path |
 | `editor_plugins/enabled` | `["res://addons/admob/plugin.cfg"]` | Enables Poing AdMob plugin |
 | `admob/general/android/enabled` & `ios/enabled` | `true` | Enables native AdMob mobile integration |
@@ -46,7 +46,7 @@ Stored in Godot `ConfigFile` format under `[save]` (automatically persisted to I
 | Parameter | Web (`preset.0`) | Android (`preset.1`) | iOS (`preset.2`) |
 | --- | --- | --- | --- |
 | **Output Path** | `builds/web/index.html` | `builds/android/flappy-cat.aab` | `builds/ios/flappy-cat.xcodeproj` |
-| **Bundle / Package ID** | N/A | `com.vominhthongss.flappycat` | `com.vominhthongss.flappycat` |
+| **Bundle / Package ID** | N/A | `com.donutbitestudio.flappycat` | `com.donutbitestudio.flappycat` |
 | **Version** | N/A | `code=1`, `name="1.0.0"` | `version="1"`, `short_version="1.0.0"` |
 | **Architectures** | WebAssembly (no threads) | `armeabi-v7a`, `arm64-v8a` | `arm64` |
 | **Min / Target OS** | WebGL 2 browser | `min_sdk=24`, `target_sdk=36` | `min_ios_version=14.0`, iPhone only (`family=0`) |

@@ -2,7 +2,7 @@
 
 *Cập nhật lần cuối: 2026-11-29*
 
-**vominhthongss** ("chúng tôi") phát triển trò chơi **Flappy Cat** (`com.vominhthongss.flappycat`). Trang này giải thích dữ liệu nào được lưu và thu thập khi bạn sử dụng ứng dụng.
+**vominhthongss** ("chúng tôi") phát triển trò chơi **Flappy Cat** (`com.donutbitestudio.flappycat`). Trang này giải thích dữ liệu nào được lưu và thu thập khi bạn sử dụng ứng dụng.
 
 ## 1. Dữ liệu chúng tôi lưu
 - Điểm cao nhất, giống mèo đã chọn, cài đặt âm thanh và ngôn ngữ được lưu **cục bộ trên thiết bị của bạn**.
@@ -24,4 +24,4 @@ Bạn có thể thay đổi lựa chọn quyền riêng tư quảng cáo bất c
 
 ## 4. Liên hệ
 Nếu có câu hỏi về chính sách bảo mật, vui lòng liên hệ: **`<ĐIỀN EMAIL LIÊN HỆ>`**
-Website: https://vominhthongss.github.io/flappy-cat/
+Website: https://donutbitestudio.github.io/flappy-cat/

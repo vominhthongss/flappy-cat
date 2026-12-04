@@ -1,7 +1,7 @@
 # Tài liệu Thiết kế & Kiến trúc Phần mềm (SDD) — Flappy Cat
 
 > **Tiêu chuẩn:** arc42 / IEEE 1016 · **Ngôn ngữ:** [English](../../en/02-architecture-design/sdd.md) | Tiếng Việt
-> **Sản phẩm:** Flappy Cat (`com.vominhthongss.flappycat`) · **Engine:** Godot 4.7 (`GL Compatibility`)
+> **Sản phẩm:** Flappy Cat (`com.donutbitestudio.flappycat`) · **Engine:** Godot 4.7 (`GL Compatibility`)
 
 ---
 

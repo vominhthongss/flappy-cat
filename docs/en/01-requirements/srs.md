@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS) — Flappy Cat
 
 > **Standard:** ISO/IEC/IEEE 29148 · **Language:** English | [Tiếng Việt](../../vi/01-requirements/srs.md)
-> **Product:** Flappy Cat (`com.vominhthongss.flappycat`) · **Version:** `1.0.0` · **Engine:** Godot 4.7 (`GL Compatibility`)
+> **Product:** Flappy Cat (`com.donutbitestudio.flappycat`) · **Version:** `1.0.0` · **Engine:** Godot 4.7 (`GL Compatibility`)
 
 ---
 

@@ -1,7 +1,7 @@
 # Hướng dẫn Build & Đăng Store — Flappy Cat
 
 - **App Name:** Flappy Cat
-- **Package / Bundle ID:** `com.vominhthongss.flappycat`
+- **Package / Bundle ID:** `com.donutbitestudio.flappycat`
 - **Godot Version:** 4.7.2
 - **Quảng cáo:** Google AdMob (Poing v5.1.0) — chỉ dùng **Banner** (Menu/Pause/Game Over) + **Rewarded** (hồi sinh giữ chuỗi 1 lần/lượt)
 - **Ngôn ngữ (7):** `en`, `vi`, `ja`, `zh_TW`, `zh_CN`, `ko`, `th`
@@ -50,7 +50,7 @@ Mở **Project -> Export -> Android** trong Godot Editor:
 - Điền `Keystore -> Release` (`flappycat-release.jks`), `Release User` (`flappycat`), `Release Password`.
 - Nhấn **Export Project...** -> bỏ tick **Export With Debug** -> lưu thành `builds/android/flappy-cat.aab`.
 - Cấu hình sẵn trong `export_presets.cfg`:
-  - `com.vominhthongss.flappycat`, `arm64-v8a` + `armeabi-v7a`, `min_sdk = 24`, `target_sdk = 36`
+  - `com.donutbitestudio.flappycat`, `arm64-v8a` + `armeabi-v7a`, `min_sdk = 24`, `target_sdk = 36`
   - Adaptive Icon (`android_fg.png`, `android_bg.png`, `android_monochrome.png`)
   - Quyền `INTERNET` + `ACCESS_NETWORK_STATE`, tắt `immersive_mode` để banner nằm gọn trên thanh điều hướng
 

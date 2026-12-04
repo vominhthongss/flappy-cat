@@ -1,6 +1,6 @@
 # Documentation Hub — Flappy Cat
 
-Bilingual engineering & user documentation for **Flappy Cat** (`com.vominhthongss.flappycat`), built with Godot 4.7 (`GL Compatibility`) for Web, Android, and iOS.
+Bilingual engineering & user documentation for **Flappy Cat** (`com.donutbitestudio.flappycat`), built with Godot 4.7 (`GL Compatibility`) for Web, Android, and iOS.
 
 ---
 

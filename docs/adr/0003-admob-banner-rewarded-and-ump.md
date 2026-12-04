@@ -24,7 +24,7 @@ Dự án cần kiếm tiền bằng Google AdMob trên Android và iOS theo chu�
    - Chặn input bàn phím/chơi game khi `AdManager.is_showing_rewarded()` đang `true`.
 4. **Tuân thủ quyền riêng tư (UMP/GDPR & xếp hạng nội dung):**
    - Yêu cầu đồng ý UMP trước khi khởi tạo SDK; đặt `MAX_AD_CONTENT_RATING = "PG"`.
-   - Hiển thị nút **Privacy** (mở `https://vominhthongss.github.io/flappy-cat/policy.html`) và nút **Ad Choices** (chỉ hiện khi `AdManager.privacy_options_required()` đúng, cho phép người dùng EEA/UK thay đổi tùy chọn bất cứ lúc nào).
+   - Hiển thị nút **Privacy** (mở `https://donutbitestudio.github.io/flappy-cat/policy.html`) và nút **Ad Choices** (chỉ hiện khi `AdManager.privacy_options_required()` đúng, cho phép người dùng EEA/UK thay đổi tùy chọn bất cứ lúc nào).
 5. **Tách biệt Test IDs và Production IDs:**
    - `AdManager.use_test_ids()` tự động trả về `true` trên bản debug/editor (dùng Google `TEST_IDS`), và dùng `PROD_IDS` trên bản release (có công tắc `FORCE_TEST_IDS` cho TestFlight / Internal Testing).
    - Trên debug desktop/editor có vẽ fake banner (`SIMULATE_BANNER_IN_DEBUG = true`) và giả lập Rewarded Ad để kiểm tra bố cục nhanh; tắt hoàn toàn trên Web release và khi bật `screenshot_mode`.

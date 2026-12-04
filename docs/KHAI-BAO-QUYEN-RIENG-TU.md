@@ -1,6 +1,6 @@
 # Khai báo quyền riêng tư: Data Safety (Google Play) + App Privacy (Apple) — Flappy Cat
 
-**Trạng thái:** bản nháp đối chiếu cho **Flappy Cat** (`com.vominhthongss.flappycat`), soạn ngày 2026-11-29 theo tài liệu công khai của Google Mobile Ads SDK. Mở lại 2 trang nguồn cuối bài để đối chiếu lần cuối trước khi bấm Gửi.
+**Trạng thái:** bản nháp đối chiếu cho **Flappy Cat** (`com.donutbitestudio.flappycat`), soạn ngày 2026-11-29 theo tài liệu công khai của Google Mobile Ads SDK. Mở lại 2 trang nguồn cuối bài để đối chiếu lần cuối trước khi bấm Gửi.
 
 ## Game tự thu thập gì?
 
@@ -35,7 +35,7 @@ Theo Google, Mobile Ads SDK tự động thu thập: **địa chỉ IP** (ước
 **Kèm theo trên Play Console (mục Nội dung ứng dụng):**
 - **Quảng cáo:** Có, ứng dụng có chứa quảng cáo.
 - **Mã nhận dạng quảng cáo (Advertising ID):** Có dùng — mục đích **Quảng cáo hoặc tiếp thị** + **Phân tích**.
-- **Chính sách quyền riêng tư:** `https://vominhthongss.github.io/flappy-cat/policy.html`.
+- **Chính sách quyền riêng tư:** `https://donutbitestudio.github.io/flappy-cat/policy.html`.
 - **Đối tượng mục tiêu:** 13+ (không nhắm trẻ em dưới 13 tuổi; nếu mở cho nhóm dưới 13 phải tuân thủ Google Play Families Policy).
 
 ---

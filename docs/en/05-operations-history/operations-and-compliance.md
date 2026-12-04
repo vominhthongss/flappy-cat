@@ -18,7 +18,7 @@ Execute this checklist before every Google Play or App Store upload:
 | --- | --- | --- |
 | **G1. AdMob IDs** | Dedicated Flappy Cat Android & iOS App IDs in `project.godot` and Ad Unit IDs in `scripts/ad_manager.gd` (`PROD_IDS`); `FORCE_TEST_IDS := false`. | Grep `PROD_IDS` and `[admob]` |
 | **G2. UMP & ATT** | Both **GDPR message** and **IDFA explainer** are created and **Published** in AdMob → Privacy & messaging. | AdMob Console |
-| **G3. Web Endpoints** | `https://vominhthongss.github.io/flappy-cat/policy.html`, `/flappy-cat/`, and `/app-ads.txt` return HTTP 200 with real contact email and publisher ID `pub-4353954491556133`. | Browser / `curl -I` |
+| **G3. Web Endpoints** | `https://donutbitestudio.github.io/flappy-cat/policy.html`, `/flappy-cat/`, and `/app-ads.txt` return HTTP 200 with real contact email and publisher ID `pub-4353954491556133`. | Browser / `curl -I` |
 | **G4. Versioning** | Increment `version/code` (Android) and `application/version` (iOS) in `export_presets.cfg`; update `config/version` in `project.godot`. | Diff `project.godot` & `export_presets.cfg` |
 | **G5. Hardware Smoke Test** | On physical Android & iOS devices: verify ATT prompt (iOS), banner appears ONLY on Menu/Pause/Game Over, banner hides in READY/PLAYING, Rewarded Continue preserves score + grants 1.5 s invincibility, audio mutes during ad and restores afterward. | Physical device QA |
 | **G6. Exported Manifest Audit** | Android final manifest includes `com.google.android.gms.permission.AD_ID`; iOS `PrivacyInfo.xcprivacy` includes `NSPrivacyTracking = true` + all 6 AdMob data categories. | Inspect AAB / Xcode output |
