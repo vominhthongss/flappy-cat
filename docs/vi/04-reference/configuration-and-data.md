@@ -20,7 +20,7 @@
 | `internationalization/locale/include_text_server_data` | `true` | Nhúng dữ liệu ICU/HarfBuzz để định hình chuẩn dấu Thái/Việt |
 | `rendering/renderer/rendering_method` (+ `.mobile`) | `"gl_compatibility"` | Renderer OpenGL ES 3 / WebGL 2 thống nhất |
 | `rendering/environment/defaults/default_clear_color` | `#122117` | Màu nền rừng tối bên ngoài khung chơi |
-| `app_info/developer` | `"vominhthongss"` | Định danh nhà phát triển |
+| `app_info/developer` | `"donutbitestudio"` | Định danh nhà phát triển |
 | `app_info/website` | `"https://donutbitestudio.github.io"` | Tên miền gốc cho Chính sách bảo mật & `app-ads.txt` |
 | `app_info/privacy_policy_path` | `"/flappy-cat/policy.html"` | Đường dẫn tương đối tới Chính sách bảo mật |
 | `editor_plugins/enabled` | `["res://addons/admob/plugin.cfg"]` | Bật plugin Poing AdMob |

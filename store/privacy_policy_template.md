@@ -2,7 +2,7 @@
 
 *Cập nhật lần cuối: 2026-11-29*
 
-**vominhthongss** ("chúng tôi") phát triển trò chơi **Flappy Cat** (`com.donutbitestudio.flappycat`). Trang này giải thích dữ liệu nào được lưu và thu thập khi bạn sử dụng ứng dụng.
+**donutbitestudio** ("chúng tôi") phát triển trò chơi **Flappy Cat** (`com.donutbitestudio.flappycat`). Trang này giải thích dữ liệu nào được lưu và thu thập khi bạn sử dụng ứng dụng.
 
 ## 1. Dữ liệu chúng tôi lưu
 - Điểm cao nhất, giống mèo đã chọn, cài đặt âm thanh và ngôn ngữ được lưu **cục bộ trên thiết bị của bạn**.
