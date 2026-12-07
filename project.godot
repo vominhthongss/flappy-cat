@@ -12,7 +12,7 @@ config_version=5
 
 general/android/enabled=true
 general/android/app_id="ca-app-pub-4353954491556133~6104059014"
-general/android/enable_r8_optimization=false
+general/android/enable_r8_optimization=true
 general/android/disable_initialization_optimization=false
 general/android/disable_ad_loading_optimization=false
 general/ios/enabled=true
@@ -70,7 +70,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/admob/plugin.cfg")
+enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/ios_plist_cleanup/plugin.cfg")
 
 [gui]
 
