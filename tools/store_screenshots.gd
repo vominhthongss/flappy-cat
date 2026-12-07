@@ -46,8 +46,9 @@ func _ready() -> void:
 
 	var main_inst := MAIN_SCENE.instantiate()
 	_capture_vp.add_child(main_inst)
-	await get_tree().process_frame
-	await get_tree().process_frame
+	for _i in 4:
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
 
 	# Áp ngôn ngữ mà không ghi đè save thật
 	UiFonts.set_language(_lang)
@@ -155,9 +156,9 @@ func _set_showcase_pipes(eng: GameEngine, moving: bool) -> void:
 
 func _snap(abs_path: String) -> void:
 	AdManager.hide_banner()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().process_frame
+	for _i in 3:
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
 	var img := _capture_vp.get_texture().get_image()
 	img.convert(Image.FORMAT_RGB8)
 	var err := img.save_png(abs_path)
