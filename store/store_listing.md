@@ -2,16 +2,17 @@
 
 ## Bộ ảnh đã chuẩn bị
 
-| Dùng cho | File | Kích thước |
-| --- | --- | --- |
-| Google Play: icon ứng dụng | `store/play_store_icon_512.png` | 512×512, PNG 32-bit, không trong suốt |
-| Google Play: ảnh nổi bật (bắt buộc) | `store/feature_graphic_1024x500.png` | 1024×500, PNG 24-bit |
-| Google Play: ảnh điện thoại | `store/screenshots/play/vi/`, `store/screenshots/play/en/` | 5 ảnh 1080×1920 mỗi ngôn ngữ |
-| App Store: icon | Lấy từ bản build (`assets/icons/icon_1024.png`), không cần upload tay | 1024×1024, RGB không alpha |
-| App Store: iPhone 6.3" (Dynamic Island cỡ trung, **bắt buộc**) | `store/screenshots/iphone_6.3/vi/`, `.../en/` | 5 ảnh 1206×2622 |
-| App Store: iPhone 6.9" (cỡ lớn, tùy chọn) | `store/screenshots/iphone_6.9/vi/`, `.../en/` | 5 ảnh 1290×2796 |
+| Dùng cho                                                       | File                                                                  | Kích thước                            |
+| -------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
+| Google Play: icon ứng dụng                                     | `store/play_store_icon_512.png`                                       | 512×512, PNG 32-bit, không trong suốt |
+| Google Play: ảnh nổi bật (bắt buộc)                            | `store/feature_graphic_1024x500.png`                                  | 1024×500, PNG 24-bit                  |
+| Google Play: ảnh điện thoại                                    | `store/screenshots/play/vi/`, `store/screenshots/play/en/`            | 5 ảnh 1080×1920 mỗi ngôn ngữ          |
+| App Store: icon                                                | Lấy từ bản build (`assets/icons/icon_1024.png`), không cần upload tay | 1024×1024, RGB không alpha            |
+| App Store: iPhone 6.3" (Dynamic Island cỡ trung, **bắt buộc**) | `store/screenshots/iphone_6.3/vi/`, `.../en/`                         | 5 ảnh 1206×2622                       |
+| App Store: iPhone 6.9" (cỡ lớn, tùy chọn)                      | `store/screenshots/iphone_6.9/vi/`, `.../en/`                         | 5 ảnh 1290×2796                       |
 
 Thứ tự ảnh chụp:
+
 1. `01_title.png` — Màn hình chính & chọn giống mèo (9 ngôn ngữ)
 2. `02_morning_play.png` — Rừng trúc buổi sáng + ăn Cá Vàng (+2 điểm)
 3. `03_sunset_moving.png` — Hoàng hôn + ống tre di chuyển (Mèo Tam Thể)
@@ -19,11 +20,13 @@ Thứ tự ảnh chụp:
 5. `05_gameover_continue.png` — Bảng điểm, huy chương & nút xem quảng cáo tiếp tục giữ chuỗi
 
 Chụp lại bộ ảnh (sau khi sửa UI / thêm tính năng):
+
 ```bash
 GODOT=/Applications/Godot.app/Contents/MacOS/Godot tools/make_store_screenshots.sh
 ```
 
 Tạo lại ảnh nổi bật 1024×500:
+
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --path . --rendering-driver opengl3 --resolution 1024x500 res://tools/store_feature_graphic.tscn -- store/feature_graphic_1024x500.png
 ```
@@ -96,10 +99,10 @@ retro,one tap,gold fish,medal,tabby,calico,tuxedo,endless,casual,challenge,high 
 
 ## Thông tin liên hệ / URL (cả 2 store)
 
-| Mục | Giá trị |
-| --- | --- |
+| Mục                                                  | Giá trị                                              |
+| ---------------------------------------------------- | ---------------------------------------------------- |
 | Email liên hệ (Google Play bắt buộc, hiện công khai) | **`<ĐIỀN EMAIL>`** — Thông chọn email muốn công khai |
-| Website / Marketing URL | `https://donutbitestudio.github.io/flappy-cat/` |
-| Support URL (App Store bắt buộc) | `https://donutbitestudio.github.io/flappy-cat/` |
-| Privacy Policy URL | `https://donutbitestudio.github.io/flappy-cat/policy.html` |
-| app-ads.txt URL | `https://donutbitestudio.github.io/app-ads.txt` |
+| Website / Marketing URL                              | `https://donutbitestudio.com/flappy-cat/`            |
+| Support URL (App Store bắt buộc)                     | `https://donutbitestudio.com/flappy-cat/`            |
+| Privacy Policy URL                                   | `https://donutbitestudio.com/flappy-cat/policy.html` |
+| app-ads.txt URL                                      | `https://donutbitestudio.com/app-ads.txt`            |
