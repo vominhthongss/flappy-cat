@@ -1,13 +1,11 @@
 @tool
 extends EditorPlugin
 
-const ExportPluginScript := preload("res://addons/ios_plist_cleanup/export_plugin.gd")
-
 var _export_plugin: EditorExportPlugin
 
 
 func _enter_tree() -> void:
-	_export_plugin = ExportPluginScript.new()
+	_export_plugin = preload("res://addons/ios_tracking_l10n/export_plugin.gd").new()
 	add_export_plugin(_export_plugin)
 
 

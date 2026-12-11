@@ -45,6 +45,17 @@ support_path="/flappy-cat/"
 [application]
 
 config/name="Flappy Cat"
+config/name_localized={
+"de": "Flappy Cat",
+"en": "Flappy Cat",
+"fr": "Flappy Cat",
+"ja": "Flappy Cat",
+"ko": "Flappy Cat",
+"th": "Flappy Cat",
+"vi": "Flappy Cat",
+"zh_CN": "Flappy Cat",
+"zh_TW": "Flappy Cat"
+}
 config/description="2D pixel art arcade game where a nimble cat hops through bamboo pipes."
 config/version="1.0.0"
 run/main_scene="res://scenes/main.tscn"
@@ -70,7 +81,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/ios_plist_cleanup/plugin.cfg")
+enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/ios_tracking_l10n/plugin.cfg")
 
 [gui]
 
