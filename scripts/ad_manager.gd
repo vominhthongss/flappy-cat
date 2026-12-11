@@ -93,9 +93,16 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_plugin_ok = _detect_plugin()
 	if _plugin_ok:
-		_request_consent()
+		_start_consent_flow()
 	else:
 		print("[AdManager] Chưa có plugin mobile AdMob -> chế độ giả lập (debug) / tắt ads (web release).")
+
+
+func _start_consent_flow() -> void:
+	if OS.get_name() == "iOS":
+		# iOS 15+: wait until UIApplication reaches Active state so ATT prompt is not silently skipped.
+		await get_tree().create_timer(0.6).timeout
+	_request_consent()
 
 
 func _detect_plugin() -> bool:

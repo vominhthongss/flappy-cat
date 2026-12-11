@@ -41,25 +41,43 @@ func _strip_empty_usage_descriptions(export_path: String) -> void:
 
 	var export_dir := export_path.get_base_dir()
 	var project_name := export_path.get_file().get_basename()
-	var plist_path := export_dir.path_join(project_name).path_join(project_name + "-Info.plist")
-	if not FileAccess.file_exists(plist_path):
+	var app_dir := export_dir.path_join(project_name)
+	var plist_path := app_dir.path_join(project_name + "-Info.plist")
+	if FileAccess.file_exists(plist_path):
+		var content := FileAccess.get_file_as_string(plist_path)
+		if not content.is_empty():
+			var updated := content
+			for key in EMPTY_USAGE_KEYS:
+				var regex := RegEx.new()
+				regex.compile("(?m)^[ \\t]*<key>" + key + "</key>\\r?\\n[ \\t]*<string>\\s*</string>\\r?\\n?")
+				updated = regex.sub(updated, "", true)
+			if updated != content:
+				var file := FileAccess.open(plist_path, FileAccess.WRITE)
+				if file:
+					file.store_string(updated)
+					file.close()
+					print("[IOSPlistCleanup] Removed empty unused NS*UsageDescription keys from: ", plist_path)
+
+	var dir := DirAccess.open(app_dir)
+	if dir == null:
 		return
-
-	var content := FileAccess.get_file_as_string(plist_path)
-	if content.is_empty():
-		return
-
-	var updated := content
-	for key in EMPTY_USAGE_KEYS:
-		var regex := RegEx.new()
-		regex.compile("(?m)^[ \\t]*<key>" + key + "</key>\\r?\\n[ \\t]*<string>\\s*</string>\\r?\\n?")
-		updated = regex.sub(updated, "", true)
-
-	if updated == content:
-		return
-
-	var file := FileAccess.open(plist_path, FileAccess.WRITE)
-	if file:
-		file.store_string(updated)
-		file.close()
-		print("[IOSPlistCleanup] Removed empty unused NS*UsageDescription keys from: ", plist_path)
+	for subdir in dir.get_directories():
+		if not subdir.ends_with(".lproj"):
+			continue
+		var strings_path := app_dir.path_join(subdir).path_join("InfoPlist.strings")
+		if not FileAccess.file_exists(strings_path):
+			continue
+		var strings_content := FileAccess.get_file_as_string(strings_path)
+		if strings_content.is_empty():
+			continue
+		var strings_updated := strings_content
+		for key in EMPTY_USAGE_KEYS:
+			var regex := RegEx.new()
+			regex.compile("(?m)^[ \\t]*\"?" + key + "\"?[ \\t]*=[ \\t]*\"\\s*\";\\r?\\n?")
+			strings_updated = regex.sub(strings_updated, "", true)
+		if strings_updated != strings_content:
+			var sfile := FileAccess.open(strings_path, FileAccess.WRITE)
+			if sfile:
+				sfile.store_string(strings_updated)
+				sfile.close()
+				print("[IOSPlistCleanup] Removed empty unused NS*UsageDescription keys from: ", strings_path)

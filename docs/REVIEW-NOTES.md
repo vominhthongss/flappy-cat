@@ -9,7 +9,7 @@ Dán khối tiếng Anh bên dưới vào:
 ```text
 1. SCREEN RECORDING
 Demo video URL: <DEMO VIDEO URL>
-The recording (physical device) shows: launching the game, switching language (7 supported
+The recording (physical device) shows: launching the game, switching language (9 supported
 languages), choosing a cat skin, active one-tap bamboo-pipe gameplay with Gold Fish bonus,
 colliding and using the optional rewarded ad button to continue the current score streak
 (1x per run), and opening Privacy from the title screen footer.
@@ -22,8 +22,8 @@ no user-generated content, and no in-app purchases.
 
 3. ACCESS INSTRUCTIONS AND TEST CREDENTIALS
 No login or account is required. All features are available immediately on launch:
-- Title screen: tap the top-right language button (e.g., "EN ▾") to choose from 7 languages
-  (English, Vietnamese, Japanese, Traditional Chinese, Simplified Chinese, Korean, Thai),
+- Title screen: tap the top-right language button (e.g., "EN ▾") to choose from 9 languages
+  (English, Vietnamese, Japanese, Traditional Chinese, Simplified Chinese, Korean, Thai, French, German),
   pick one of 3 cat skins (Ginger Tabby, Calico Cat, Tuxedo Cat), and tap "START GAME".
 - Gameplay: tap anywhere on screen to jump through bamboo pipes and collect Gold Fish (+2 pts).
   Tap the top-right icons to mute audio or pause.
