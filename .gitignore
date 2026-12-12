@@ -9,6 +9,6 @@
 # OS junk
 .DS_Store
 Thumbs.db
-android/build/*
+/android/
 builds/android/*
 builds/ios/*
