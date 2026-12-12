@@ -28,5 +28,5 @@ Bạn có thể thay đổi lựa chọn quyền riêng tư quảng cáo bất c
 
 ## 4. Liên hệ
 
-Nếu có câu hỏi về chính sách bảo mật, vui lòng liên hệ: **`<ĐIỀN EMAIL LIÊN HỆ>`**
+Nếu có câu hỏi về chính sách bảo mật, vui lòng liên hệ: **`donutbitestudio@gmail.com`**
 Website: https://donutbitestudio.com/flappy-cat/

@@ -4,11 +4,10 @@ Dán khối tiếng Anh bên dưới vào:
 - **App Store Connect** → trang phiên bản → **App Review Information** → **Notes**.
 - **Google Play Console** → **Nội dung ứng dụng** → **Quyền truy cập ứng dụng**: chọn *"Tất cả chức năng đều dùng được mà không cần quyền truy cập đặc biệt"*.
 
-**Trước khi dán:** quay 1 video chơi thử trên **máy thật** (khoảng 1 phút: mở game, đổi ngôn ngữ, chọn giống mèo, bay qua vài ống tre & ăn cá vàng, va chạm -> bấm xem quảng cáo có thưởng để tiếp tục giữ chuỗi, và mở nút Privacy ở đáy màn hình chính), upload (YouTube không công khai / Google Drive) rồi thay `<DEMO VIDEO URL>`.
+**Trước khi dán:** quay 1 video chơi thử trên **máy thật** (khoảng 1 phút: mở game, đổi ngôn ngữ, chọn giống mèo, bay qua vài ống tre & ăn cá vàng, va chạm -> bấm xem quảng cáo có thưởng để tiếp tục giữ chuỗi, và mở nút Privacy ở đáy màn hình chính), upload (YouTube không công khai / Google Drive) rồi thêm liên kết video vào App Review Information.
 
 ```text
 1. SCREEN RECORDING
-Demo video URL: <DEMO VIDEO URL>
 The recording (physical device) shows: launching the game, switching language (9 supported
 languages), choosing a cat skin, active one-tap bamboo-pipe gameplay with Gold Fish bonus,
 colliding and using the optional rewarded ad button to continue the current score streak
@@ -31,7 +30,7 @@ No login or account is required. All features are available immediately on launc
   an optional green button "CONTINUE (WATCH AD)" appears above "PLAY AGAIN". Watching the
   rewarded ad revives the cat with the current score streak intact (limited to 1 continue per run)
   and grants a brief 1.5s invincibility window after resuming.
-- Title screen footer: "Privacy" opens the Privacy Policy webpage; "Ad Choices" appears in
+- Title screen footer: "Support" opens the support page. "Privacy" opens the Privacy Policy webpage; "Ad Choices" appears in
   regions where GDPR privacy options are required (EEA/UK).
 
 4. EXTERNAL SERVICES

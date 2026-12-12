@@ -18,7 +18,6 @@ Bilingual engineering & user documentation for **Flappy Cat** (`com.donutbitestu
 
 ## Additional Project Documents (Preserved at Root)
 
-- **Architecture Decision Records (ADR-0001 → ADR-0006):** [docs/adr/README.md](adr/README.md)
 - **Pre-Release Store Audit Checklist:** [docs/AUDIT-PHAT-HANH.md](AUDIT-PHAT-HANH.md)
 - **Store Privacy Disclosures (Google Play Data Safety & App Store Privacy):** [docs/KHAI-BAO-QUYEN-RIENG-TU.md](KHAI-BAO-QUYEN-RIENG-TU.md)
 - **App Review Notes (Copy-paste template):** [docs/REVIEW-NOTES.md](REVIEW-NOTES.md)

@@ -11,10 +11,10 @@
 | 2   | `AdManager` chỉ dùng **Banner + Rewarded**, có UMP/GDPR, giới hạn PG, tự chọn Test ID ở debug & Prod ID ở release, tự tắt âm khi chiếu ads           | `scripts/ad_manager.gd`, `scripts/sound_fx.gd`                                       |
 | 3   | Banner chỉ hiện ở Menu/Pause/Game Over (ẩn hoàn toàn khi đang bay), UI chừa sẵn khoảng trống `banner_reserved_height()`                              | `scripts/main.gd`, `scripts/ui/title_overlay.gd`, `scripts/ui/game_modal.gd`         |
 | 4   | Nút **Tiếp tục giữ chuỗi (Xem quảng cáo)** tối đa 1 lần/lượt (khi điểm ≥ 1), dọn ống tre gần mèo + 1.5s bất tử khi bay lại                           | `scripts/game_engine.gd`, `scripts/world_renderer.gd`, `scripts/ui/game_modal.gd`    |
-| 5   | 7 ngôn ngữ (`en`, `vi`, `ja`, `zh_TW`, `zh_CN`, `ko`, `th`) + bộ font CJK rút gọn & font Thái không lỗi ô vuông                                      | `scripts/i18n.gd`, `scripts/ui/ui_fonts.gd`, `assets/fonts/`, `tools/build_fonts.py` |
+| 5   | 9 ngôn ngữ (`en`, `vi`, `ja`, `zh_TW`, `zh_CN`, `ko`, `th`, `fr`, `de`) + bộ font CJK rút gọn & font Thái không lỗi ô vuông                                      | `scripts/i18n.gd`, `scripts/ui/ui_fonts.gd`, `assets/fonts/`, `tools/build_fonts.py` |
 | 6   | Nút **Chính sách** & **Tùy chọn QC** (chỉ hiện ở vùng cần GDPR) ngay trên màn hình chính                                                             | `scripts/ui/title_overlay.gd`                                                        |
 | 7   | Preset Android (`target_sdk=36`, `internet` + `access_network_state`, `immersive_mode=false`, monochrome icon)                                       | `export_presets.cfg`                                                                 |
-| 8   | Preset iOS (`min_ios_version=14.0`, `NSUserTrackingUsageDescription`, `tracking_enabled=true` + đủ 6 loại dữ liệu AdMob cho `PrivacyInfo.xcprivacy`) | `export_presets.cfg`                                                                 |
+| 8   | Preset iOS (`min_ios_version=15.0`, `NSUserTrackingUsageDescription`, `tracking_enabled=false` + đủ 6 loại dữ liệu AdMob cho `PrivacyInfo.xcprivacy`) | `export_presets.cfg`                                                                 |
 | 9   | Preset Web loại bỏ `addons/*`, `store/*`, `docs/*`, `tools/*` cho bản xuất gọn                                                                       | `export_presets.cfg`                                                                 |
 | 10  | Bộ ảnh Store: icon 512px, ảnh nổi bật 1024×500, 30 ảnh chụp đúng pixel cho Play (`1080×1920`), iPhone 6.3" (`1206×2622`), iPhone 6.9" (`1290×2796`)  | `store/`, `tools/`                                                                   |
 
@@ -24,9 +24,6 @@
 
 ### 1. BẮT BUỘC — Thay AdMob ID riêng cho Flappy Cat
 
-- [ ] Tạo 2 app mới trên AdMob Console (**Flappy Cat Android** & **Flappy Cat iOS**), mỗi app tạo 2 Ad Unit: **Banner** và **Rewarded**.
-- [ ] Thay **App ID** (Android & iOS) trong `project.godot` mục `[admob]` (hiện đang mượn tạm ID của `lofi-garden`).
-- [ ] Thay **Ad Unit ID** (`banner` & `rewarded` cho Android & iOS) trong `scripts/ad_manager.gd` mục `PROD_IDS`.
 - [ ] Kiểm tra `FORCE_TEST_IDS := false` trong `scripts/ad_manager.gd` trước khi export bản release nộp store (để bản debug vẫn dùng Test ID, bản release dùng Prod ID).
 - [ ] Trong AdMob → **Privacy & messaging**: tạo & bấm **Publish** cả **GDPR message** và **IDFA explainer** (cho hộp ATT trên iOS) cho app Flappy Cat.
 

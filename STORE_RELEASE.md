@@ -6,7 +6,7 @@
 - **Quảng cáo:** Google AdMob (Poing v5.1.0) — chỉ dùng **Banner** (Menu/Pause/Game Over) + **Rewarded** (hồi sinh giữ chuỗi 1 lần/lượt)
 - **Ngôn ngữ (7):** `en`, `vi`, `ja`, `zh_TW`, `zh_CN`, `ko`, `th`
 
-> **Quan trọng trước khi nộp Store:** Hiện tại App ID trong [project.godot](project.godot) (`[admob]`) và `PROD_IDS` trong [scripts/ad_manager.gd](scripts/ad_manager.gd) đang mượn tạm từ `lofi-garden`. Hãy tạo App + Ad Unit (Banner & Rewarded) riêng cho **Flappy Cat** trên AdMob Console và thay vào trước khi build bản release nộp store.
+> Flappy Cat đã có App ID và ad unit riêng cho Android và iOS.
 
 Xem thêm bộ tài liệu phát hành đầy đủ trong `docs/` & `store/`:
 - Checklist phát hành: [docs/AUDIT-PHAT-HANH.md](docs/AUDIT-PHAT-HANH.md)

@@ -49,7 +49,6 @@ class LeafDeco:
 
 
 class Pipe:
-	var id := 0
 	var x := 0.0
 	var width := 26
 	var gap_y := 0.0
@@ -65,7 +64,6 @@ class Pipe:
 
 
 class Fish:
-	var id := 0
 	var x := 0.0
 	var y := 0.0
 	var base_y := 0.0
@@ -93,7 +91,6 @@ class Cloud:
 	var y := 0.0
 	var width := 0.0
 	var speed := 0.0
-	var variant := 0
 
 
 class ScorePopup:
@@ -131,8 +128,6 @@ var clouds: Array[Cloud] = []
 var particles: Array[Particle] = []
 var popups: Array[ScorePopup] = []
 
-var _next_pipe_id := 1
-var _next_fish_id := 1
 var _distance_since_last_pipe := 0.0
 
 var hitstop_timer := 0.0
@@ -210,7 +205,6 @@ func _init_clouds() -> void:
 		c.y = 22 + (i % 3) * 24 + randf() * 10
 		c.width = 28 + (i % 3) * 12
 		c.speed = 8 + (i % 3) * 3
-		c.variant = i % 3
 		clouds.append(c)
 
 
@@ -597,8 +591,6 @@ func _spawn_bamboo_pipe() -> void:
 
 	var pipe_x := float(virtual_width + 16)
 	var pipe := Pipe.new()
-	pipe.id = _next_pipe_id
-	_next_pipe_id += 1
 	pipe.x = pipe_x
 	pipe.width = PIPE_WIDTH
 	pipe.gap_y = clamped_base_gap_y
@@ -617,8 +609,6 @@ func _spawn_bamboo_pipe() -> void:
 	if score >= 2 and randf() < 0.35:
 		var offset_y := (randf() - 0.5) * (gap_height * 0.38)
 		var fish := Fish.new()
-		fish.id = _next_fish_id
-		_next_fish_id += 1
 		fish.x = pipe_x + PIPE_WIDTH / 2.0
 		fish.y = clamped_base_gap_y + offset_y
 		fish.base_y = clamped_base_gap_y + offset_y

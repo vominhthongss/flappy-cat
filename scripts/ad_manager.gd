@@ -10,7 +10,6 @@ extends Node
 ##   ẩn hoàn toàn lúc đang bay (READY / PLAYING) để tránh bấm nhầm và không che gameplay.
 ## - Xin đồng ý UMP / GDPR trước khi khởi tạo SDK; giới hạn nội dung PG.
 
-signal rewarded_finished(tag: String, earned: bool)
 signal privacy_status_changed
 signal toast_requested(key: String)
 
@@ -57,7 +56,6 @@ var _banner: Variant = null
 var _banner_wanted := false
 var _loading_rewarded := false
 var _showing_rewarded := false
-var _reward_tag := ""
 var _reward_earned := false
 var _reward_callback: Callable = Callable()
 var _consent_form: Variant = null
@@ -95,7 +93,8 @@ func _ready() -> void:
 	if _plugin_ok:
 		_start_consent_flow()
 	else:
-		print("[AdManager] Chưa có plugin mobile AdMob -> chế độ giả lập (debug) / tắt ads (web release).")
+		if OS.is_debug_build():
+			print("[AdManager] Chưa có plugin mobile AdMob -> chế độ giả lập (debug) / tắt ads (web release).")
 
 
 func _start_consent_flow() -> void:
@@ -190,7 +189,8 @@ func _init_sdk_if_allowed() -> void:
 	if can_request_ads():
 		_init_sdk()
 	else:
-		print("[AdManager] Chưa được phép tải quảng cáo (chưa có đồng ý UMP).")
+		if OS.is_debug_build():
+			print("[AdManager] Chưa được phép tải quảng cáo (chưa có đồng ý UMP).")
 
 
 func can_request_ads() -> bool:
@@ -328,12 +328,6 @@ func should_show_rewarded_button() -> bool:
 	return OS.is_debug_build() and not OS.has_feature("web")
 
 
-func is_rewarded_ready() -> bool:
-	if not _plugin_ok:
-		return OS.is_debug_build() and not OS.has_feature("web")
-	return _rewarded != null
-
-
 func is_showing_rewarded() -> bool:
 	return _showing_rewarded
 
@@ -372,10 +366,9 @@ func _on_user_earned(_item: Variant = null) -> void:
 
 
 ## Hiện quảng cáo có thưởng. callback(earned: bool) luôn được gọi đúng 1 lần.
-func show_rewarded(tag: String, callback: Callable = Callable(), lang: String = "en") -> void:
+func show_rewarded(_tag: String, callback: Callable = Callable(), lang: String = "en") -> void:
 	if _showing_rewarded:
 		return
-	_reward_tag = tag
 	_reward_earned = false
 	_reward_callback = callback
 
@@ -438,7 +431,6 @@ func _finish_reward(earned: bool) -> void:
 	SoundFX.set_ad_mute(false)
 	var cb := _reward_callback
 	_reward_callback = Callable()
-	rewarded_finished.emit(_reward_tag, earned)
 	if cb.is_valid():
 		cb.call(earned)
 

@@ -101,7 +101,7 @@ retro,one tap,gold fish,medal,tabby,calico,tuxedo,endless,casual,challenge,high 
 
 | Mục                                                  | Giá trị                                              |
 | ---------------------------------------------------- | ---------------------------------------------------- |
-| Email liên hệ (Google Play bắt buộc, hiện công khai) | **`<ĐIỀN EMAIL>`** — Thông chọn email muốn công khai |
+| Email liên hệ (Google Play bắt buộc, hiện công khai) | **`donutbitestudio@gmail.com`** |
 | Website / Marketing URL                              | `https://donutbitestudio.com/flappy-cat/`            |
 | Support URL (App Store bắt buộc)                     | `https://donutbitestudio.com/flappy-cat/`            |
 | Privacy Policy URL                                   | `https://donutbitestudio.com/flappy-cat/policy.html` |

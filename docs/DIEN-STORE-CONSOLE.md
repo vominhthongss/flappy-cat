@@ -2,8 +2,8 @@
 
 - **App Name:** Flappy Cat
 - **Package / Bundle ID:** `com.donutbitestudio.flappycat`
-- **Phiên bản:** `1.0.0` (Android `versionCode = 1`, iOS `build = 1`)
-- **Cập nhật:** 2026-12-07 (đã vượt qua kiểm tra kỹ thuật iOS Privacy Manifest, xóa tự động 3 khóa `Info.plist` rỗng qua `addons/ios_plist_cleanup`, và bật Android R8)
+- **Phiên bản:** `1.0.0` (Android `versionCode = 2`, iOS `build = 2`)
+- **Cập nhật:** 2026-12-07 (đã vượt qua kiểm tra kỹ thuật iOS Privacy Manifest, xóa tự động 3 khóa `Info.plist` rỗng qua `addons/ios_tracking_l10n`, và bật Android R8)
 - **Tài liệu chi tiết đi kèm:** [store_listing.md](../store/store_listing.md) · [KHAI-BAO-QUYEN-RIENG-TU.md](KHAI-BAO-QUYEN-RIENG-TU.md) · [REVIEW-NOTES.md](REVIEW-NOTES.md)
 
 ---
